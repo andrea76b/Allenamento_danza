@@ -1,0 +1,1991 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Protocollo Definitivo d'Élite: Tango, Danza e Rotazioni (2026–2027)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            alabaster: '#FAF8F5',
+            stonecard: '#FFFFFF',
+            warmborder: '#E7E2DA',
+            charcoal: '#1E242B',
+            mutedslate: '#57606A',
+            terracotta: '#9E473B',
+            terracottalight: '#F7ECEA',
+            deepsage: '#2D5A52',
+            sagelight: '#EAF2F0',
+            ochre: '#B4691E',
+            ochrelight: '#FDF4E7'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1E242B;
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 660px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 300px;
+      max-height: 380px;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 340px;
+      }
+    }
+    .nav-pill-active {
+      background-color: #1E242B;
+      color: #FFFFFF;
+    }
+    .tab-btn-active {
+      background-color: #9E473B;
+      color: #FFFFFF;
+      border-color: #9E473B;
+    }
+    .sage-btn-active {
+      background-color: #2D5A52;
+      color: #FFFFFF;
+      border-color: #2D5A52;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #F3EFEA;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #CFC7BC;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-terracottalight selection:text-terracotta overflow-x-hidden">
+  <!-- Chosen Palette: Warm Alabaster, Terracotta & Deep Sage -->
+  <!-- Application Structure Plan: L'applicazione integra l'intero trattato clinico-metodologico in una SPA navigabile a 6 sezioni con barra fissa: (1) Profilo Clinico, Igiene Spinale L3-L5 & Audit dei 6 Conflitti Scientifici; (2) Fondamenti Biomeccanici & Neurofisiologici (Paradosso EMG Belt Squat, confronto metabolico-meccanico tra discipline, VOR e Focus Esterno); (3) Scheda Settimanale Sinottica, Full Equipment & Libreria Interattiva dei 33 Esercizi con 56 Tutorial YouTube verificati; (4) Periodizzazione 2026–2027 (M1–M8) & Roadmap Rotazionale verso Gara Marzo 2027, Pirouettes e Prime Trottole; (5) Gate Criteria interattivi, Test Pre-Pointe, Autoregolazione HRV, Elettroterapia I-Tech Physio e Simulatore "Se/Allora"; (6) Nutrizione, Asse HPA, Calcolatore Fabbisogni FFM e Sicurezza Ashwagandha. Questa architettura consente sia lo studio approfondito dei razionali scientifici sia l'uso pratico quotidiano in palestra e in sala. -->
+  <!-- Visualization & Content Choices: 1) Stacked Bar Chart (Chart.js) per confrontare il carico additivo insostenibile (17,5 h) con le Routine 1 e 2 integrate (9,2–9,8 h); 2) Grouped Bar Chart (Chart.js) per il Paradosso EMG del Belt Squat (-52% erettori spinali vs -55,2% gluteo medio); 3) Radar Chart (Chart.js) per il confronto biomeccanico-metabolico tra Tango Leader (+50% costo trasporto), Danza Classica e Rotazioni; 4) Mixed Bar/Line Chart (Chart.js) per la periodizzazione ondulatoria M1–M8; 5) Componenti interattivi Vanilla JS per i 6 conflitti scientifici, scheda settimanale R1/R2, filtri esercizi/video sincronizzati con i Gate Criteria, autoregolazione HRV, scenari Se/Allora e calcolatore nutrizionale HPA. Confermata assenza totale di SVG e Mermaid. -->
+  <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+  <header class="sticky top-0 z-50 bg-alabaster/95 backdrop-blur border-b border-warmborder">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-terracotta text-white font-display font-bold text-base">◆</span>
+          <div>
+            <span class="font-display font-bold text-sm sm:text-base tracking-tight text-charcoal block leading-tight">PROTOCOLLO D'ÉLITE 2026–2027</span>
+            <span class="text-xs text-mutedslate hidden sm:block">Tango Leader · Danza Classica · Rotazioni &amp; L3-L5</span>
+          </div>
+        </div>
+        <nav class="hidden lg:flex items-center gap-1.5" aria-label="Navigazione principale">
+          <a href="#overview" class="nav-link px-3 py-1.5 rounded-full text-xs font-semibold text-mutedslate hover:text-charcoal hover:bg-warmborder/50 transition">1. Profilo &amp; L3-L5</a>
+          <a href="#science" class="nav-link px-3 py-1.5 rounded-full text-xs font-semibold text-mutedslate hover:text-charcoal hover:bg-warmborder/50 transition">2. Biomeccanica</a>
+          <a href="#routines" class="nav-link px-3 py-1.5 rounded-full text-xs font-semibold text-mutedslate hover:text-charcoal hover:bg-warmborder/50 transition">3. Routine &amp; Video</a>
+          <a href="#roadmap" class="nav-link px-3 py-1.5 rounded-full text-xs font-semibold text-mutedslate hover:text-charcoal hover:bg-warmborder/50 transition">4. Roadmap 2027</a>
+          <a href="#gates" class="nav-link px-3 py-1.5 rounded-full text-xs font-semibold text-mutedslate hover:text-charcoal hover:bg-warmborder/50 transition">5. Gate &amp; Clinica</a>
+          <a href="#nutrition" class="nav-link px-3 py-1.5 rounded-full text-xs font-semibold text-mutedslate hover:text-charcoal hover:bg-warmborder/50 transition">6. Nutrizione &amp; HPA</a>
+        </nav>
+        <button id="mobile-menu-btn" type="button" class="lg:hidden px-3 py-1.5 rounded-lg border border-warmborder bg-white text-charcoal font-semibold text-sm">
+          ☰ Menu
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-warmborder bg-white px-4 py-3 space-y-1.5">
+      <a href="#overview" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-charcoal hover:bg-alabaster">1. Profilo Clinico, Igiene Spinale &amp; Conflitti</a>
+      <a href="#science" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-charcoal hover:bg-alabaster">2. Fondamenti Biomeccanici &amp; Neurofisiologia</a>
+      <a href="#routines" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-charcoal hover:bg-alabaster">3. Le 2 Routine Operative &amp; 56 Tutorial Video</a>
+      <a href="#roadmap" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-charcoal hover:bg-alabaster">4. Periodizzazione 2026–2027 &amp; Trottole</a>
+      <a href="#gates" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-charcoal hover:bg-alabaster">5. Gate Criteria, Test Pre-Pointe &amp; Clinica</a>
+      <a href="#nutrition" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-charcoal hover:bg-alabaster">6. Nutrizione, Asse HPA &amp; Ashwagandha</a>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-16 sm:space-y-24">
+
+    <!-- SEZIONE 1: PROFILO CLINICO, IGIENE SPINALE & AUDIT CONFLITTI -->
+    <section id="overview" class="space-y-8 scroll-mt-24">
+      <div class="bg-white rounded-2xl border border-warmborder p-6 sm:p-8 lg:p-10 shadow-sm">
+        <div class="flex flex-wrap items-center gap-2 mb-4">
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-sagelight text-deepsage">FULL PERFORMANCE &amp; FULL EQUIPMENT</span>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-terracottalight text-terracotta">CALIBRAZIONE DEFINITIVA L3-L5</span>
+          <span class="px-3 py-1 rounded-full text-xs font-mono font-medium bg-alabaster border border-warmborder text-mutedslate">14 DIC 2026 → INVERNO 2027/28</span>
+        </div>
+        <h1 class="font-display font-extrabold text-2xl sm:text-4xl lg:text-[2.6rem] text-charcoal leading-tight tracking-tight mb-4">
+          Sintesi Scientifica e Protocollo Definitivo per Tango, Danza e Rotazioni
+        </h1>
+        <p class="text-base sm:text-lg text-mutedslate leading-relaxed max-w-4xl mb-8">
+          Questa sezione definisce l'architettura generale del piano integrato: invece di sommare i due programmi di partenza (che porterebbero a <strong>15–20 ore settimanali</strong> insostenibili per asse HPA, ernia discale L3-L5 e caviglia sinistra lassa), la fusione selettiva concentra il carico in <strong>9,2–9,8 ore settimanali</strong>. Qui puoi esplorare i parametri calibrati del tuo profilo operativo, verificare la finestra protettiva mattutina per L3-L5 e consultare la risoluzione scientifica dei sei conflitti metodologici.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-4 rounded-xl bg-alabaster border border-warmborder">
+            <div class="text-xs font-semibold uppercase tracking-wider text-mutedslate mb-1">Volume Integrato</div>
+            <div class="font-display font-extrabold text-2xl text-deepsage">9,2–9,8 h<span class="text-sm font-normal text-mutedslate">/sett</span></div>
+            <p class="text-xs text-mutedslate mt-1">3,7–4,3 h atletica + 5,5 h sala (tetto ~11 h se ballo ≈ 8 h; vs 15–20 h additivo).</p>
+          </div>
+          <div class="p-4 rounded-xl bg-alabaster border border-warmborder">
+            <div class="text-xs font-semibold uppercase tracking-wider text-mutedslate mb-1">Finestra Spinale L3-L5</div>
+            <div class="font-display font-extrabold text-2xl text-terracotta">≥ 2 Ore<span class="text-sm font-normal text-mutedslate"> post-risveglio</span></div>
+            <p class="text-xs text-mutedslate mt-1">Nessuna sciatalgia: solo rigidità mattutina. Stress in flessione ~3× nelle prime 2 h.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-alabaster border border-warmborder">
+            <div class="text-xs font-semibold uppercase tracking-wider text-mutedslate mb-1">Asimmetria Dx / Sx</div>
+            <div class="font-display font-extrabold text-2xl text-charcoal">4 : 3 <span class="text-sm font-normal text-mutedslate">priorità Sx</span></div>
+            <p class="text-xs text-mutedslate mt-1">Dx rigido: eccentrica lenta 4". Sx lasso: pausa isometrica 2–3" fino al Gate 3.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-alabaster border border-warmborder">
+            <div class="text-xs font-semibold uppercase tracking-wider text-mutedslate mb-1">Orizzonte Agonistico</div>
+            <div class="font-display font-extrabold text-2xl text-ochre">Marzo 2027</div>
+            <p class="text-xs text-mutedslate mt-1">Gara solo Tango de Pista → Pirouettes entro 2027 → Prime trottole entro l'inverno.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-6 bg-white rounded-2xl border border-warmborder p-6 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="font-display font-bold text-lg text-charcoal">Audit Carico Settimanale: Perché Non Sommare</h2>
+            <span class="text-xs font-mono px-2.5 py-1 rounded bg-terracottalight text-terracotta font-semibold">Rischio Infortuni</span>
+          </div>
+          <p class="text-sm text-mutedslate mb-4 leading-relaxed">
+            Il grafico confronta le ore settimanali della somma grezza dei due protocolli con la fusione periodizzata (Routine 1 e Routine 2). Nella danza contemporanea l'incidenza infortuni è 4,6/1.000 h (caviglia: mediana 21 giorni di stop) e nel pattinaggio ≥12 sedute/sett quasi raddoppiano le fratture da stress (33,3% vs 17,8%).
+          </p>
+          <div class="chart-container">
+            <canvas id="volumeChart"></canvas>
+          </div>
+          <p class="text-xs text-mutedslate mt-3 text-center">
+            Fonte dati: Meta-analisi forza danzatori 2025 (15 RCT, n = 351), linee guida IADMS e studi epidemiologici su danza e pattinaggio.
+          </p>
+        </div>
+
+        <div class="lg:col-span-6 bg-white rounded-2xl border border-warmborder p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-display font-bold text-lg text-charcoal">Protocollo di Igiene Spinale Mattutina</h2>
+            <span class="text-xs font-mono px-2.5 py-1 rounded bg-ochrelight text-ochre font-semibold">Finestra 0–120 min</span>
+          </div>
+          <p class="text-sm text-mutedslate leading-relaxed">
+            Durante il riposo notturno i dischi intervertebrali L3-L5 assorbono fluidi per osmosi aumentando la pressione intradiscale. Nelle prime 2 ore dal risveglio lo stress meccanico in flessione è circa <strong>3 volte superiore</strong> rispetto al pomeriggio.
+          </p>
+          <div class="space-y-3">
+            <div class="p-3.5 rounded-xl bg-terracottalight/60 border border-terracotta/20">
+              <div class="text-xs font-bold uppercase tracking-wider text-terracotta mb-1">Divieti Assoluti (0–2 Ore dal Risveglio &amp; Sempre)</div>
+              <ul class="text-xs text-charcoal space-y-1 list-disc pl-4">
+                <li><strong>Zero pesi e zero flessioni spinali</strong> nelle prime 2 ore dopo il risveglio.</li>
+                <li><strong>Zero Jefferson Curl e zero stretching passivo spinto</strong>: aumentano la lassità legamentosa riducendo la stiffness elastica utile alle rotazioni.</li>
+                <li><strong>Zero torsioni balistiche</strong> sotto carico assiale verticale (escluso Back Squat tradizionale).</li>
+              </ul>
+            </div>
+            <div class="p-3.5 rounded-xl bg-sagelight/70 border border-deepsage/20">
+              <div class="text-xs font-bold uppercase tracking-wider text-deepsage mb-1">Azioni Consentite al Risveglio (Decompressione Dolce)</div>
+              <ul class="text-xs text-charcoal space-y-1 list-disc pl-4">
+                <li>Camminata leggera in piano per 10–15 minuti per favorire il drenaggio osmotico fisiologico del disco.</li>
+                <li>Respirazione diaframmatica supina o <em>Crocodile Breathing</em> senza flessione del tronco.</li>
+                <li>Check mattutino: rilevazione HRV (RMSSD media 7 gg) e scala rigidità lombare (0–10) prima di pianificare l'intensità pomeridiana.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Audit dei 6 Conflitti Scientifici -->
+      <div class="bg-white rounded-2xl border border-warmborder p-6 sm:p-8 shadow-sm">
+        <div class="max-w-3xl mb-5">
+          <span class="px-2.5 py-1 rounded text-xs font-mono font-semibold bg-alabaster border border-warmborder text-charcoal">SYNTHESIS AUDIT</span>
+          <h2 class="font-display font-bold text-xl sm:text-2xl text-charcoal mt-2">Risoluzione Scientifica dei 6 Conflitti Metodologici</h2>
+          <p class="text-sm text-mutedslate mt-1">
+            Seleziona ciascun conflitto tra preparazione atletica, danza e pattinaggio per visualizzare la diagnosi biomeccanica e la regola adottata nel protocollo definitivo.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2 mb-5" id="conflictTabs">
+          <button data-conflict="0" class="conflict-btn tab-btn-active px-3.5 py-2 rounded-lg border border-warmborder text-xs font-semibold transition">1. Volume Additivo vs Integrato</button>
+          <button data-conflict="1" class="conflict-btn px-3.5 py-2 rounded-lg border border-warmborder bg-alabaster text-charcoal text-xs font-semibold hover:bg-warmborder/50 transition">2. Stretching Passivo vs Stiffness HSR</button>
+          <button data-conflict="2" class="conflict-btn px-3.5 py-2 rounded-lg border border-warmborder bg-alabaster text-charcoal text-xs font-semibold hover:bg-warmborder/50 transition">3. Paradosso EMG Belt Squat</button>
+          <button data-conflict="3" class="conflict-btn px-3.5 py-2 rounded-lg border border-warmborder bg-alabaster text-charcoal text-xs font-semibold hover:bg-warmborder/50 transition">4. Asimmetria 4:3 → Reset 1:1</button>
+          <button data-conflict="4" class="conflict-btn px-3.5 py-2 rounded-lg border border-warmborder bg-alabaster text-charcoal text-xs font-semibold hover:bg-warmborder/50 transition">5. Pliometria &amp; Spinner Precoce</button>
+          <button data-conflict="5" class="conflict-btn px-3.5 py-2 rounded-lg border border-warmborder bg-alabaster text-charcoal text-xs font-semibold hover:bg-warmborder/50 transition">6. Digiuni/Low-Carb vs Asse HPA</button>
+        </div>
+
+        <div id="conflictDetail" class="p-5 rounded-xl bg-alabaster border border-warmborder"></div>
+      </div>
+    </section>
+
+    <!-- SEZIONE 2: FONDAMENTI BIOMECCANICI & NEUROFISIOLOGIA -->
+    <section id="science" class="space-y-8 scroll-mt-24">
+      <div class="bg-white rounded-2xl border border-warmborder p-6 sm:p-8 shadow-sm">
+        <div class="max-w-4xl mb-6">
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-sagelight text-deepsage">EVIDENZA BIOMECCANICA &amp; NEUROFISIOLOGICA</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-charcoal mt-2">
+            Paradosso EMG, Richieste Energetiche e Controllo Rotazionale
+          </h2>
+          <p class="text-sm sm:text-base text-mutedslate mt-2 leading-relaxed">
+            Questa sezione illustra perché gli esercizi del protocollo sono stati scelti con precisione chirurgica: analizziamo il compromesso elettromiografico del Dip Belt Squat sui stabilizzatori dell'anca, il sovraccarico metabolico specifico della camminata in raccolta del Tango Leader e i meccanismi neuro-vestibolari che governano le pirouettes.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-6 bg-alabaster rounded-xl border border-warmborder p-5">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-display font-bold text-base sm:text-lg text-charcoal">Il Paradosso EMG del Dip Belt Squat</h3>
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-white border border-warmborder text-terracotta font-semibold">Analisi EMG</span>
+            </div>
+            <p class="text-xs text-mutedslate mb-4 leading-relaxed">
+              Rispetto al Back Squat tradizionale, il Dip Belt Squat abbatte del <strong>52%</strong> il carico sugli erettori spinali (proteggendo L3-L5), ma riduce del <strong>55,2%</strong> l'attivazione del gluteo medio. Per evitare il <em>pelvic drop</em> e il valgismo dinamico del ginocchio sinistro, va obbligatoriamente abbinato a <strong>SL-RDL controlaterale, Hip Thrust monopodalico e Hip Hike</strong>.
+            </p>
+            <div class="chart-container">
+              <canvas id="emgChart"></canvas>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 bg-alabaster rounded-xl border border-warmborder p-5">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-display font-bold text-base sm:text-lg text-charcoal">Profilo Metabolico-Meccanico per Disciplina</h3>
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-white border border-warmborder text-deepsage font-semibold">Confronto Multi-Assiale</span>
+            </div>
+            <p class="text-xs text-mutedslate mb-4 leading-relaxed">
+              Il Tango Leader comporta un incremento fino al <strong>+50% del costo energetico di trasporto</strong> nelle fasi di camminata all'indietro e raccolta controllata, mentre Danza Classica e Rotazioni richiedono elevata stiffness achillea e soppressione attiva del riflesso vestibolo-oculare (VOR).
+            </p>
+            <div class="chart-container">
+              <canvas id="disciplineChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8 pt-6 border-t border-warmborder">
+          <div class="p-4 rounded-xl bg-alabaster border border-warmborder">
+            <div class="text-xs font-mono font-bold text-terracotta uppercase mb-1">Pilastro 1 · Meccanotrasduzione</div>
+            <h4 class="font-display font-bold text-base text-charcoal mb-1.5">Heavy Slow Resistance (HSR)</h4>
+            <p class="text-xs text-mutedslate leading-relaxed">
+              Carichi &gt;70% 1RM (RPE 7,5–8,5 con 2 rip di margine) e tempi sotto tensione prolungati stimolano la sintesi di collagene di tipo I e aumentano la stiffness del tendine d'Achille, trasformando il piede in una molla elastica efficiente senza iper-lassità.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-alabaster border border-warmborder">
+            <div class="text-xs font-mono font-bold text-deepsage uppercase mb-1">Pilastro 2 · Neuro-Vestibolare</div>
+            <h4 class="font-display font-bold text-base text-charcoal mb-1.5">Soppressione Volontaria VOR</h4>
+            <p class="text-xs text-mutedslate leading-relaxed">
+              Durante le rotazioni su asse verticale, lo <em>Spotting</em> e gli esercizi VOR x1 allenano il cervelletto a inibire il nistagmo post-rotatorio, preservando l'orientamento spaziale e l'allineamento caviglia–anca–spalla anche al terzo brano consecutivo.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-alabaster border border-warmborder">
+            <div class="text-xs font-mono font-bold text-ochre uppercase mb-1">Pilastro 3 · Controllo Motorio</div>
+            <h4 class="font-display font-bold text-base text-charcoal mb-1.5">Focus Esterno &amp; No-Mirror</h4>
+            <p class="text-xs text-mutedslate leading-relaxed">
+              L'uso costante dello specchio induce controllo visivo cosciente lento. Lavorare senza specchio con cue esterni (<em>"spingi alluce e 5° metatarso nel parquet come una ventosa"</em>) automatizza i riflessi propriocettivi rapidi.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEZIONE 3: LE 2 ROUTINE OPERATIVE, SCHEDA SETTIMANALE & 56 TUTORIAL VIDEO -->
+    <section id="routines" class="space-y-8 scroll-mt-24">
+      <div class="bg-white rounded-2xl border border-warmborder p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-warmborder">
+          <div class="max-w-3xl">
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-terracottalight text-terracotta">OPERATIVITÀ QUOTIDIANA &amp; FULL EQUIPMENT</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-charcoal mt-2">
+              Le 2 Routine Settimanali, Attrezzatura e Catalogo Video Verificato
+            </h2>
+            <p class="text-sm text-mutedslate mt-1.5 leading-relaxed">
+              Alterna la vista sinottica della settimana tipo tra <strong>Routine 1 (Strutturale HSR)</strong> e <strong>Routine 2 (Neuro-Rotazionale &amp; Potenza)</strong>, verifica l'inventario Full Equipment e filtra i <strong>33 esercizi</strong> per accedere direttamente ai <strong>56 tutorial YouTube verificati</strong>.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="btnWeekR1" class="sage-btn-active px-4 py-2 rounded-lg border border-warmborder text-xs font-bold transition">Settimana Tipo: Routine 1 (4,3 h)</button>
+            <button id="btnWeekR2" class="px-4 py-2 rounded-lg border border-warmborder bg-alabaster text-charcoal text-xs font-bold hover:bg-warmborder/50 transition">Settimana Tipo: Routine 2 (3,7 h)</button>
+          </div>
+        </div>
+
+        <!-- Griglia Settimanale Sinottica (Lun - Dom) -->
+        <div id="weeklyScheduleGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3 my-6"></div>
+
+        <!-- Inventario Full Equipment -->
+        <div class="bg-alabaster rounded-xl border border-warmborder p-4 sm:p-5 mb-8">
+          <h3 class="font-display font-bold text-sm uppercase tracking-wider text-charcoal mb-3">Inventario Full Equipment &amp; Setup Tecnico</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div class="bg-white p-3 rounded-lg border border-warmborder">
+              <strong class="text-charcoal block mb-0.5">Decompressione &amp; Carico</strong>
+              <span class="text-mutedslate">Dip Belt + 2 rialzi stabili, Manubri regolabili, Rialzi 10–15 cm per Falso Trap Bar, Gradino 15–20 cm.</span>
+            </div>
+            <div class="bg-white p-3 rounded-lg border border-warmborder">
+              <strong class="text-charcoal block mb-0.5">Core, Perturbazioni &amp; Mobilità</strong>
+              <span class="text-mutedslate">Bande elastiche a resistenza progressiva, Mini-band glutei, Blocco yoga (feedback muro), Calzini su parquet.</span>
+            </div>
+            <div class="bg-white p-3 rounded-lg border border-warmborder">
+              <strong class="text-charcoal block mb-0.5">Potenza &amp; Rotazioni</strong>
+              <span class="text-mutedslate">MedBall 3–4 kg (freno anti-rotazionale), <strong>Spinner Convesso in Nylon Edea</strong> (mai cuscinetti metallici).</span>
+            </div>
+            <div class="bg-white p-3 rounded-lg border border-warmborder">
+              <strong class="text-charcoal block mb-0.5">Elettroterapia &amp; Monitoraggio</strong>
+              <span class="text-mutedslate">I-Tech Physio (NEMS 6, NEMS 10, TENS REHA 7), App HRV mattutina (RMSSD 7 gg), Smartphone per Audit Video.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Controlli Libreria Esercizi & Video -->
+        <div class="pt-4 border-t border-warmborder">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h3 class="font-display font-bold text-lg text-charcoal">Esploratore Esercizi &amp; Tutorial YouTube Verificati</h3>
+            <div class="text-xs font-mono font-semibold text-charcoal bg-alabaster px-3 py-1.5 rounded-lg border border-warmborder">
+              Esercizi visualizzati: <span id="exerciseCount" class="text-terracotta font-bold">0</span> / 33
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 mb-4">
+            <div class="md:col-span-5 flex flex-wrap gap-1.5" role="group" aria-label="Filtro modulo">
+              <button data-mod="ALL" class="mod-filter tab-btn-active px-3 py-2 rounded-lg border border-warmborder text-xs font-bold transition">Tutti</button>
+              <button data-mod="ACCENSIONE" class="mod-filter px-3 py-2 rounded-lg border border-warmborder bg-alabaster text-charcoal text-xs font-bold hover:bg-warmborder/50 transition">Accensione &amp; Mobilità</button>
+              <button data-mod="R1" class="mod-filter px-3 py-2 rounded-lg border border-warmborder bg-alabaster text-charcoal text-xs font-bold hover:bg-warmborder/50 transition">Routine 1 (HSR)</button>
+              <button data-mod="R2" class="mod-filter px-3 py-2 rounded-lg border border-warmborder bg-alabaster text-charcoal text-xs font-bold hover:bg-warmborder/50 transition">Routine 2 (Rotazioni)</button>
+              <button data-mod="GATE_CASA" class="mod-filter px-3 py-2 rounded-lg border border-warmborder bg-alabaster text-charcoal text-xs font-bold hover:bg-warmborder/50 transition">Varianti Casa &amp; Test</button>
+            </div>
+
+            <div class="md:col-span-3">
+              <label for="daySelect" class="sr-only">Filtra per giorno o seduta</label>
+              <select id="daySelect" class="w-full rounded-lg border border-warmborder bg-white px-3 py-2 text-xs sm:text-sm font-medium text-charcoal focus:outline-none focus:ring-2 focus:ring-terracotta">
+                <option value="ALL">Tutti i giorni / sedute</option>
+                <option value="Pre-Carico / Pre-Pista">Quotidiano: Pre-Carico &amp; Pre-Pista</option>
+                <option value="Lunedì 1A">Lunedì — Seduta 1A (Catena Post.)</option>
+                <option value="Martedì R1">Martedì — Mobilità PAILs/CARs</option>
+                <option value="Mercoledì 1B">Mercoledì — Seduta 1B (Anti-Valgo)</option>
+                <option value="Venerdì 1C">Venerdì — Seduta 1C (Unilaterale)</option>
+                <option value="Lunedì 2A">Lunedì — Seduta 2A (Impulso &amp; Freno)</option>
+                <option value="Martedì 2">Martedì — Modulo Vestibolare</option>
+                <option value="Mercoledì 2B">Mercoledì — Seduta 2B (Toracica/Core)</option>
+                <option value="Venerdì 2C">Venerdì — Seduta 2C (Richiamo &amp; Pogo)</option>
+                <option value="Variante / Test">Varianti Casa &amp; Test Gate</option>
+              </select>
+            </div>
+
+            <div class="md:col-span-4">
+              <label for="searchInput" class="sr-only">Cerca esercizio</label>
+              <input id="searchInput" type="text" placeholder="Cerca esercizio (es. Pallof, RDL, Calf, Spinner, VOR)..." class="w-full rounded-lg border border-warmborder bg-white px-3.5 py-2 text-xs sm:text-sm text-charcoal placeholder-mutedslate focus:outline-none focus:ring-2 focus:ring-terracotta">
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-alabaster border border-warmborder rounded-xl px-4 py-2.5 mb-6 text-xs">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="font-bold text-charcoal">Regola Esecuzione:</span>
+              <span class="inline-flex items-center gap-1 text-deepsage font-semibold">● SX (Arto Lasso): 4 serie, fermo 2–3"</span>
+              <span class="inline-flex items-center gap-1 text-terracotta font-semibold">● DX (Arto Rigido): 3 serie, eccentrica 4"</span>
+            </div>
+            <label class="inline-flex items-center gap-2 cursor-pointer font-semibold text-charcoal">
+              <input id="onlyUnlockedToggle" type="checkbox" class="rounded border-warmborder text-terracotta focus:ring-terracotta">
+              <span>Mostra solo esercizi attivi in M1 (pre-Gate)</span>
+            </label>
+          </div>
+
+          <div id="exerciseGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEZIONE 4: PERIODIZZAZIONE 2026–2027 & ROADMAP ROTAZIONALE -->
+    <section id="roadmap" class="space-y-8 scroll-mt-24">
+      <div class="bg-white rounded-2xl border border-warmborder p-6 sm:p-8 shadow-sm">
+        <div class="max-w-4xl mb-6">
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-ochrelight text-ochre">MACRO-CICLO 2026–2027/28</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-charcoal mt-2">
+            Periodizzazione Ondulatoria (M1–M8) &amp; Roadmap Rotazionale
+          </h2>
+          <p class="text-sm sm:text-base text-mutedslate mt-1.5 leading-relaxed">
+            La progressione dal <strong>14 Dicembre 2026 all'Inverno 2027/28</strong> alterna blocchi di accumulo e settimane di scarico programmato (−30% / −45% di volume) per guidare la transizione dalla forza strutturale R1 alla potenza rotazionale R2 verso i tre traguardi tecnici: <strong>Gara Tango de Pista (Marzo 2027)</strong>, <strong>Pirouettes (entro il 2027)</strong> e <strong>Prime Trottole (Inverno 2027/28)</strong>.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-7 bg-alabaster rounded-xl border border-warmborder p-5">
+            <h3 class="font-display font-bold text-base sm:text-lg text-charcoal mb-1">Onde di Carico R1/R2 &amp; Indice di Intensità</h3>
+            <p class="text-xs text-mutedslate mb-4">Distribuzione percentuale tra Routine 1 e Routine 2 e andamento dell'indice di carico relativo (inclusi i deload) lungo gli 8 mesocicli.</p>
+            <div class="chart-container">
+              <canvas id="periodizationChart"></canvas>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-3">
+            <h3 class="font-display font-bold text-base sm:text-lg text-charcoal">Roadmap Rotazionale in 4 Stadi</h3>
+            <div class="p-3.5 rounded-xl bg-alabaster border border-warmborder">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono font-bold text-deepsage">STADIO 1 · DIC 2026 – GEN 2027</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-white border border-warmborder">M1</span>
+              </div>
+              <h4 class="font-bold text-sm text-charcoal mt-1">Asse Statico, Short Foot &amp; VOR x1</h4>
+              <p class="text-xs text-mutedslate mt-0.5">Stazione monopodalica a piedi nudi senza specchio, correzione asimmetria 4:3 e stabilizzazione dello sguardo (VOR x1).</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-alabaster border border-warmborder">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono font-bold text-terracotta">STADIO 2 · GEN – MAR 2027</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-white border border-warmborder">M2–M4 · Gara</span>
+              </div>
+              <h4 class="font-bold text-sm text-charcoal mt-1">Spotting 180°–360° &amp; Gara Tango de Pista</h4>
+              <p class="text-xs text-mutedslate mt-0.5">Pivot e ochos su parquet, dissociazione toracica T1–T12, tapering pre-gara (−50% pesi) e Autopsia Video post-gara a Marzo 2027.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-alabaster border border-warmborder">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono font-bold text-ochre">STADIO 3 · APR – AUTUNNO 2027</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-white border border-warmborder">M5–M7 · Gate 3</span>
+              </div>
+              <h4 class="font-bold text-sm text-charcoal mt-1">Spinner Convesso Nylon &amp; Pirouettes (Entro 2027)</h4>
+              <p class="text-xs text-mutedslate mt-0.5">Reset simmetrico 1:1, introduzione dello Spinner Convesso in Nylon Edea e consolidamento di pirouettes singole/doppie pulite.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-alabaster border border-warmborder">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono font-bold text-charcoal">STADIO 4 · INVERNO 2027/28</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-white border border-warmborder">M8 · Peak</span>
+              </div>
+              <h4 class="font-bold text-sm text-charcoal mt-1">Transizione alle Prime Trottole</h4>
+              <p class="text-xs text-mutedslate mt-0.5">Trasferimento del grouping compatto (pencil), della stiffness achillea e del controllo vestibolare alle prime trottole su pista.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabella Completa Mesocicli M1-M8 -->
+        <div class="mt-6 overflow-x-auto custom-scroll border border-warmborder rounded-xl bg-white">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-alabaster text-charcoal border-b border-warmborder">
+                <th class="py-3 px-3.5 font-display font-bold">Mesociclo</th>
+                <th class="py-3 px-3.5 font-display font-bold">Finestra Temporale</th>
+                <th class="py-3 px-3.5 font-display font-bold">Mix R1 / R2</th>
+                <th class="py-3 px-3.5 font-display font-bold">Obiettivi Tecnici, Clinici &amp; Scarichi Programmati</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-warmborder">
+              <tr>
+                <td class="py-2.5 px-3.5 font-mono font-bold text-deepsage">M1 (Sett. 1–4)</td>
+                <td class="py-2.5 px-3.5 text-mutedslate">14 Dic 2026 – 10 Gen 2027</td>
+                <td class="py-2.5 px-3.5 font-semibold">100% R1 / 0% R2</td>
+                <td class="py-2.5 px-3.5 text-charcoal">Ricalibrazione clinica L3-L5, asimmetria 4:3 (priorità SX), 0 salti, Snap-Down silenziosi. <strong>Scarico Sett. 4 (−45% vol)</strong> → Verifica Gate 1.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3.5 font-mono font-bold text-deepsage">M2 (Sett. 5–8)</td>
+                <td class="py-2.5 px-3.5 text-mutedslate">11 Gen – 7 Feb 2027</td>
+                <td class="py-2.5 px-3.5 font-semibold">67% R1 / 33% R2</td>
+                <td class="py-2.5 px-3.5 text-charcoal">Forza HSR &gt;70% 1RM (RPE 7,5–8,5), modulo vestibolare base (Spotting/VOR) + Zona 2. <strong>Scarico Sett. 8 (−40%)</strong> → Verifica Gate 2.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3.5 font-mono font-bold text-terracotta">M3 (Sett. 9–12)</td>
+                <td class="py-2.5 px-3.5 text-mutedslate">8 Feb – 7 Mar 2027</td>
+                <td class="py-2.5 px-3.5 font-semibold">33% R1 / 67% R2</td>
+                <td class="py-2.5 px-3.5 text-charcoal">Potenza controllata (Pogo Hops, Skater/Broad Jump, MedBall Catch), Stress-Test 3 brani Tango consecutivi. <strong>Scarico Sett. 12 (−30%)</strong>.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3.5 font-mono font-bold text-ochre">M4 (Sett. 13–15)</td>
+                <td class="py-2.5 px-3.5 text-mutedslate">8 Mar – 28 Mar 2027</td>
+                <td class="py-2.5 px-3.5 font-semibold">30% R1 / 70% R2</td>
+                <td class="py-2.5 px-3.5 text-charcoal">Tapering pre-gara (−50% volume pesi), <strong>Gara Tango de Pista (Metà Marzo 2027)</strong> + Autopsia Video &amp; 3 gg OFF in Sett. 15 → Gate 3.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3.5 font-mono font-bold text-terracotta">M5 (Sett. 16–20)</td>
+                <td class="py-2.5 px-3.5 text-mutedslate">29 Mar – 2 Mag 2027</td>
+                <td class="py-2.5 px-3.5 font-semibold">33% R1 / 67% R2</td>
+                <td class="py-2.5 px-3.5 text-charcoal">Reset simmetrico 1:1 SX/DX, introduzione <strong>Spinner Convesso in Nylon Edea</strong>, Enrosques e progressione Pirouette. <strong>Scarico Sett. 20 (−40%)</strong>.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3.5 font-mono font-bold text-terracotta">M6 (Sett. 21–25)</td>
+                <td class="py-2.5 px-3.5 text-mutedslate">3 Mag – 6 Giu 2027</td>
+                <td class="py-2.5 px-3.5 font-semibold">33% R1 / 67% R2</td>
+                <td class="py-2.5 px-3.5 text-charcoal">Peak Multi-Turno (3 batterie consecutive) &amp; verifica dei 4 KPI semestrali (6 Giugno 2027). <strong>Scarico Sett. 25 (−45%)</strong>.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3.5 font-mono font-bold text-charcoal">M7 (Estivo–Autunno)</td>
+                <td class="py-2.5 px-3.5 text-mutedslate">Giu – Ott 2027</td>
+                <td class="py-2.5 px-3.5 font-semibold">40% R1 / 60% R2</td>
+                <td class="py-2.5 px-3.5 text-charcoal">Richiamo strutturale HSR ogni 4–5 settimane e perfezionamento <strong>Pirouettes su parquet (obiettivo entro 2027)</strong>.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3.5 font-mono font-bold text-charcoal">M8 (Invernale)</td>
+                <td class="py-2.5 px-3.5 text-mutedslate">Nov 2027 – Inv 2027/28</td>
+                <td class="py-2.5 px-3.5 font-semibold">30% R1 / 70% R2</td>
+                <td class="py-2.5 px-3.5 text-charcoal">Trasferimento specifico alle <strong>prime trottole (obiettivo entro l'inverno 2027/28)</strong> con controllo rigido dello stress achilleo/lombare.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEZIONE 5: GATE CRITERIA, TEST PRE-POINTE, AUTOREGOLAZIONE & CLINICA -->
+    <section id="gates" class="space-y-8 scroll-mt-24">
+      <div class="bg-white rounded-2xl border border-warmborder p-6 sm:p-8 shadow-sm">
+        <div class="max-w-4xl mb-6">
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-sagelight text-deepsage">SICUREZZA CLINICA &amp; AUTOREGOLAZIONE</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-charcoal mt-2">
+            Gate Criteria Interattivi, Test Pre-Pointe, HRV &amp; Rami "Se/Allora"
+          </h2>
+          <p class="text-sm sm:text-base text-mutedslate mt-1.5 leading-relaxed">
+            La progressione non dipende dal calendario ma dal superamento di soglie biomeccaniche oggettive. Spunta i Gate superati (che sbloccano automaticamente gli esercizi nella Sezione 3), verifica i Test Pre-Pointe/Caviglia e usa l'autoregolazione mattutina e i rami decisionali clinici.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Checklist Interattiva Gate 1-3 -->
+          <div class="lg:col-span-6 bg-alabaster rounded-xl border border-warmborder p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display font-bold text-base sm:text-lg text-charcoal">Checklist Sblocco Gate 1 → 3</h3>
+              <span id="gateStatusBadge" class="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-white border border-warmborder text-charcoal">0 / 3 Gate Sbloccati</span>
+            </div>
+
+            <div class="space-y-3" id="gateChecklist">
+              <label class="block p-3.5 bg-white rounded-xl border border-warmborder cursor-pointer hover:border-deepsage transition">
+                <div class="flex items-start gap-2.5">
+                  <input type="checkbox" data-gate="1" class="gate-cb mt-1 rounded border-warmborder text-deepsage focus:ring-deepsage">
+                  <div>
+                    <span class="text-xs font-mono font-bold uppercase text-deepsage">Gate 1 (Target: 10 Gennaio 2027)</span>
+                    <p class="text-xs text-charcoal mt-1">Dolore a riposo 0–1/10, equilibrio SX ≥40" occhi chiusi, 10 Step-Down SX senza valgismo né pelvic drop.</p>
+                    <span class="inline-block mt-1.5 text-[11px] font-semibold text-deepsage bg-sagelight px-2 py-0.5 rounded">Sblocca: Transizione a M2 &amp; Woodchopper</span>
+                  </div>
+                </div>
+              </label>
+
+              <label class="block p-3.5 bg-white rounded-xl border border-warmborder cursor-pointer hover:border-terracotta transition">
+                <div class="flex items-start gap-2.5">
+                  <input type="checkbox" data-gate="2" class="gate-cb mt-1 rounded border-warmborder text-terracotta focus:ring-terracotta">
+                  <div>
+                    <span class="text-xs font-mono font-bold uppercase text-terracotta">Gate 2 (Target: 7 Febbraio 2027)</span>
+                    <p class="text-xs text-charcoal mt-1">Gate 1 + dorsiflessione caviglia ≥35–40° (&gt;10 cm Knee-to-Wall), 0 dolore 24–48 h post-HSR, Snap-Down silenzioso.</p>
+                    <span class="inline-block mt-1.5 text-[11px] font-semibold text-terracotta bg-terracottalight px-2 py-0.5 rounded">Sblocca: Pogo Hops, Skater/Broad Jump, MedBall Catch</span>
+                  </div>
+                </div>
+              </label>
+
+              <label class="block p-3.5 bg-white rounded-xl border border-warmborder cursor-pointer hover:border-ochre transition">
+                <div class="flex items-start gap-2.5">
+                  <input type="checkbox" data-gate="3" class="gate-cb mt-1 rounded border-warmborder text-ochre focus:ring-ochre">
+                  <div>
+                    <span class="text-xs font-mono font-bold uppercase text-ochre">Gate 3 (Target: 29 Marzo 2027)</span>
+                    <p class="text-xs text-charcoal mt-1">Carichi puliti pari SX/DX su SL-RDL e Bulgarian Split Squat (&lt;10% asimmetria), 60" monopodalico stabile occhi aperti.</p>
+                    <span class="inline-block mt-1.5 text-[11px] font-semibold text-ochre bg-ochrelight px-2 py-0.5 rounded">Sblocca: Reset 1:1 &amp; Spinner Convesso Nylon</span>
+                  </div>
+                </div>
+              </label>
+            </div>
+
+            <div id="gateFeedbackBox" class="p-3 rounded-lg bg-white border border-warmborder text-xs text-charcoal leading-relaxed">
+              Stato attuale: <strong>Fase M1 (Base Strutturale)</strong>. Concentrati su Accensione Pre-Carico, Routine 1 con rapporto 4:3 e Snap-Down silenziosi senza salti.
+            </div>
+          </div>
+
+          <!-- Test Pre-Pointe & Autoregolazione HRV -->
+          <div class="lg:col-span-6 space-y-4">
+            <div class="bg-alabaster rounded-xl border border-warmborder p-5">
+              <h3 class="font-display font-bold text-base text-charcoal mb-2">Batteria Test Pre-Pointe, Caviglia &amp; 4 KPI Finali</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs mb-3">
+                <div class="bg-white p-3 rounded-lg border border-warmborder">
+                  <strong class="text-deepsage block">1. Knee-to-Wall (Dorsiflessione)</strong>
+                  <span class="text-mutedslate">Target ≥35–40° (&gt;10 cm dal muro senza alzare il tallone).</span>
+                </div>
+                <div class="bg-white p-3 rounded-lg border border-warmborder">
+                  <strong class="text-deepsage block">2. Single-Leg Calf Raise</strong>
+                  <span class="text-mutedslate">Target ≥25 ripetizioni pulite in relevé alto senza falciare la caviglia.</span>
+                </div>
+                <div class="bg-white p-3 rounded-lg border border-warmborder">
+                  <strong class="text-terracotta block">3. Equilibrio Occhi Chiusi</strong>
+                  <span class="text-mutedslate">≥40" al Gate 1 → ≥60" sia SX sia DX al KPI finale.</span>
+                </div>
+                <div class="bg-white p-3 rounded-lg border border-warmborder">
+                  <strong class="text-terracotta block">4. Controllo Pirouette &amp; Linea</strong>
+                  <span class="text-mutedslate">5 pirouette/pivot per lato con 0 sguardi a terra; linea integra al 3° brano.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Autoregolazione HRV Mattutina -->
+            <div class="bg-alabaster rounded-xl border border-warmborder p-5">
+              <h3 class="font-display font-bold text-base text-charcoal mb-2">Autoregolazione Mattutina (HRV RMSSD 7 gg + Rigidità)</h3>
+              <div class="flex flex-wrap gap-2 mb-3">
+                <button data-hrv="green" class="hrv-btn sage-btn-active px-3 py-1.5 rounded-lg border border-warmborder text-xs font-bold transition">● Verde: HRV Stabile / Rigidità ≤2</button>
+                <button data-hrv="yellow" class="hrv-btn px-3 py-1.5 rounded-lg border border-warmborder bg-white text-charcoal text-xs font-bold hover:bg-ochrelight transition">● Giallo: HRV −5/10% / Rigidità 3–4</button>
+                <button data-hrv="red" class="hrv-btn px-3 py-1.5 rounded-lg border border-warmborder bg-white text-charcoal text-xs font-bold hover:bg-terracottalight transition">● Rosso: HRV &lt;−10% / Rigidità ≥5</button>
+              </div>
+              <div id="hrvOutput" class="bg-white p-3.5 rounded-lg border border-warmborder text-xs text-charcoal leading-relaxed"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Simulatore Decisionale "Se / Allora" & Elettroterapia I-Tech Physio -->
+        <div class="mt-6 pt-6 border-t border-warmborder space-y-6">
+          <div class="bg-alabaster rounded-xl border border-warmborder p-5">
+            <h3 class="font-display font-bold text-base sm:text-lg text-charcoal mb-3">Selettore Rapido Rami Decisionali "Se / Allora"</h3>
+            <div class="flex flex-wrap gap-2 mb-4" id="scenarioButtons">
+              <button data-scenario="standard" class="scen-btn tab-btn-active px-3.5 py-2 rounded-lg border border-warmborder text-xs font-bold transition">Condizione Standard (Nessun Allarme)</button>
+              <button data-scenario="sciatalgia" class="scen-btn px-3.5 py-2 rounded-lg border border-warmborder bg-white text-charcoal text-xs font-bold hover:bg-warmborder/40 transition">Se: Dolore Irradiato / Sciatalgia</button>
+              <button data-scenario="tacchi" class="scen-btn px-3.5 py-2 rounded-lg border border-warmborder bg-white text-charcoal text-xs font-bold hover:bg-warmborder/40 transition">Se: Uso Tacchi ≥ 5 cm</button>
+              <button data-scenario="caviglia" class="scen-btn px-3.5 py-2 rounded-lg border border-warmborder bg-white text-charcoal text-xs font-bold hover:bg-warmborder/40 transition">Se: Knee-to-Wall &lt; 10 cm</button>
+              <button data-scenario="sala" class="scen-btn px-3.5 py-2 rounded-lg border border-warmborder bg-white text-charcoal text-xs font-bold hover:bg-warmborder/40 transition">Se: Sala / Pista &gt; 8–10 h/sett.</button>
+            </div>
+            <div id="scenarioOutput" class="bg-white border border-warmborder rounded-xl p-4 text-sm text-charcoal"></div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-5 rounded-xl bg-alabaster border border-warmborder">
+              <h4 class="font-display font-bold text-sm uppercase tracking-wider text-deepsage mb-2">Elettroterapia I-Tech Physio (Supporto Mirato)</h4>
+              <ul class="space-y-2 text-xs text-charcoal leading-relaxed">
+                <li><strong>NMES Glutei (mai su psoas o TFL):</strong> programma <strong>NEMS 6 (50 Hz)</strong> in M1 per qualità tissutale con bassa fatica neurale; <strong>NEMS 10 (100 Hz)</strong> a basso volume da M2, preferibilmente sovrapposto a contrazione volontaria.</li>
+                <li><strong>TENS Modulata (REHA 7, 2–150 Hz):</strong> intensità sensoriale forte ma confortevole (sotto soglia motoria). Mai usarla per mascherare un dolore di allarme e forzare i carichi.</li>
+              </ul>
+            </div>
+            <div class="p-5 rounded-xl bg-alabaster border border-warmborder">
+              <h4 class="font-display font-bold text-sm uppercase tracking-wider text-terracotta mb-2">Sabato Audit Video &amp; Domenica Riposo Biologico</h4>
+              <ul class="space-y-2 text-xs text-charcoal leading-relaxed">
+                <li><strong>Sabato — Audit Video 3 Fotogrammi (20'):</strong> riprendi a freddo 5 pivot + 5 pirouette e verifica: (1) linea verticale caviglia–anca–spalla; (2) creste iliache orizzontali; (3) spalle basse e mento parallelo al suolo.</li>
+                <li><strong>Domenica — Riposo Biologico Totale:</strong> giorno OFF assoluto (zero pesi, zero test, zero stretching spinto) per rigenerare l'asse HPA e consolidare la neuroplasticità.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEZIONE 6: NUTRIZIONE, ASSE HPA & ASHWAGANDHA -->
+    <section id="nutrition" class="space-y-8 scroll-mt-24">
+      <div class="bg-white rounded-2xl border border-warmborder p-6 sm:p-8 shadow-sm">
+        <div class="max-w-4xl mb-6">
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-terracottalight text-terracotta">METABOLISMO, COLLAGENE &amp; ENDOCRINOLOGIA</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-charcoal mt-2">
+            Nutrizione Anti-Cortisolo, Protezione Asse HPA &amp; Integrazione
+          </h2>
+          <p class="text-sm sm:text-base text-mutedslate mt-1.5 leading-relaxed">
+            La danza ad alto volume combinata con allenamento di forza espone al rischio di <em>Low Energy Availability</em> (LEA), picchi di cortisolo, soppressione tiroidea e innalzamento dell'<strong>epcidina</strong> (con blocco dell'assorbimento del ferro). Calcola i tuoi target personalizzati e consulta le regole di sicurezza per collagene, vitamina D3 e Ashwagandha.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Calcolatore Interattivo Nutrizionale & HPA -->
+          <div class="lg:col-span-6 bg-alabaster rounded-xl border border-warmborder p-5 space-y-4">
+            <h3 class="font-display font-bold text-base sm:text-lg text-charcoal">Calcolatore Target Proteici, Energetici (FFM) &amp; Collagene</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="calcWeight" class="block text-xs font-bold text-charcoal mb-1">Peso Corporeo (kg)</label>
+                <input id="calcWeight" type="number" min="40" max="130" value="65" class="w-full rounded-lg border border-warmborder bg-white px-3 py-2 text-sm font-mono text-charcoal focus:outline-none focus:ring-2 focus:ring-deepsage">
+              </div>
+              <div>
+                <label for="calcBodyFat" class="block text-xs font-bold text-charcoal mb-1">Massa Grassa Stimata (%)</label>
+                <input id="calcBodyFat" type="number" min="5" max="45" value="18" class="w-full rounded-lg border border-warmborder bg-white px-3 py-2 text-sm font-mono text-charcoal focus:outline-none focus:ring-2 focus:ring-deepsage">
+              </div>
+            </div>
+
+            <div id="nutritionCalcOutput" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2"></div>
+
+            <p class="text-[11px] text-mutedslate leading-relaxed">
+              <strong>Regola d'oro HPA:</strong> aboliti digiuni intermittenti e regimi <em>zero-carb / low-carb</em> nei giorni di carico. Inserisci carboidrati complessi nel pasto pre-allenamento e a cena per abbassare il cortisolo serale e favorire il sonno profondo (7,5–9 ore/notte).
+            </p>
+          </div>
+
+          <!-- Scheda Integrazione & Sicurezza Ashwagandha -->
+          <div class="lg:col-span-6 space-y-4">
+            <div class="bg-alabaster rounded-xl border border-warmborder p-5">
+              <h3 class="font-display font-bold text-base text-charcoal mb-2.5">Protocollo Integrazione Mirata (Evidence-Based)</h3>
+              <ul class="space-y-2.5 text-xs text-charcoal leading-relaxed">
+                <li>
+                  <strong class="text-deepsage">1. Collagene Idrolizzato + Vitamina C (Coadiuvante Tendineo):</strong> 15–20 g di collagene idrolizzato + 50–500 mg di Vitamina C circa <strong>60 minuti prima delle sole sedute HSR/eccentriche</strong> (lunedì, mercoledì, venerdì) per massimizzare la sintesi di collagene nel tendine d'Achille.
+                </li>
+                <li>
+                  <strong class="text-deepsage">2. Vitamina D3 &amp; Magnesio:</strong> Vitamina D3 invernale solo previo dosaggio ematico 25(OH)D (target 40–60 ng/mL); Magnesio bisglicinato (200–350 mg serali) per il rilassamento neuromuscolare.
+                </li>
+                <li>
+                  <strong class="text-deepsage">3. Monitoraggio Ferro &amp; Epcidina:</strong> concentra l'assunzione di ferro lontano dalle sedute intense (quando l'IL-6 eleva l'epcidina bloccando l'assorbimento intestinale per 3–6 ore).
+                </li>
+              </ul>
+            </div>
+
+            <div class="bg-ochrelight/70 rounded-xl border border-ochre/30 p-5">
+              <div class="flex items-center justify-between mb-1.5">
+                <h3 class="font-display font-bold text-base text-ochre">Scheda Clinica &amp; Avvertenze: Ashwagandha</h3>
+                <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-white text-ochre border border-ochre/30">Supervisione Medica</span>
+              </div>
+              <p class="text-xs text-charcoal leading-relaxed mb-2">
+                L'estratto standardizzato di <em>Withania somnifera</em> (KSM-66 o Sensoril, 300–600 mg/die in cicli di 6–8 settimane seguiti da 2–4 settimane di pausa) può modulare il cortisolo basale in fasi di elevato stress psico-fisico.
+              </p>
+              <div class="bg-white/90 rounded-lg p-3 border border-ochre/20 text-xs text-charcoal">
+                <strong class="text-terracotta block mb-1">Controindicazioni Assolute:</strong>
+                Evitare rigorosamente in presenza di <strong>patologie o terapie tiroidee</strong> (può incrementare T3/T4), malattie autoimmuni, epatopatie o terapie sedative/immunosoppressive senza esplicita autorizzazione medica.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
+    <div class="bg-white border border-warmborder rounded-2xl p-5 text-xs text-mutedslate leading-relaxed">
+      <strong class="text-charcoal">Nota Metodologica &amp; Disclaimer Clinico:</strong> Questo documento interattivo integra l'analisi biomeccanica, endocrino-metabolica e la libreria video verificata per il protocollo Tango, Danza e Rotazioni (2026–2027). Ha finalità esclusivamente informative ed educative: in presenza di ernia discale L3-L5, sintomatologia radicolare o condizioni endocrino-tiroidee, confrontati sempre con il tuo medico o fisioterapista prima di modificare i carichi o assumere integratori.
+    </div>
+  </footer>
+
+<script>
+const CONFLICTS = [
+  {
+    title: "Conflitto 1: Volume Additivo (15–20 h) vs Carico Integrato Sostenibile (9,2–9,8 h)",
+    problem: "Sommare integralmente un programma di forza/ipertrofia per danzatori (7–9 h) e un protocollo di preparazione alle rotazioni (8–11 h) genera 15–20 ore settimanali, saturando la capacità di recupero del disco L3-L5 e aumentando esponenzialmente il rischio di fratture da stress e overreaching HPA.",
+    solution: "Fusione selettiva in 3 sedute atletiche da 50–60 minuti (3,7–4,3 h/sett.) + 5,5 h di pratica tecnica in sala/pista, con tetto massimo assoluto di ~11 h nelle settimane di picco artistico (riducendo l'atletica a 2 sedute compatte da 40')."
+  },
+  {
+    title: "Conflitto 2: Stretching Passivo & Jefferson Curl vs Stiffness Tendinea HSR",
+    problem: "La danza tradizionale abusa di stretching passivo prolungato e flessioni spinali profonde (Jefferson Curl), che riducono la stiffness elastica del tendine d'Achille e aumentano il carico di taglio posteriore sull'anulus fibroso L3-L5.",
+    solution: "Abolizione totale di stretching passivo spinto e Jefferson Curl. Sostituzione con Heavy Slow Resistance (HSR >70% 1RM), CARs articolari attivi, PAILs/RAILs controllati e Cat-Cow segmentale in quadrupedia scarica."
+  },
+  {
+    title: "Conflitto 3: Il Paradosso EMG del Dip Belt Squat",
+    problem: "Il Dip Belt Squat riduce del 52% lo stress sugli erettori spinali (ideale per L3-L5), ma riduce contemporaneamente del 55,2% l'attivazione del gluteo medio, esponendo il bacino al pelvic drop e il ginocchio sinistro al valgismo dinamico.",
+    solution: "Abbinamento obbligatorio del Dip Belt Squat con esercizi ad altissima attivazione del gluteo medio e stabilità frontale: Single-Leg RDL controlaterale, Hip Thrust monopodalico, Hip Hike su gradino e Step-Down controllato."
+  },
+  {
+    title: "Conflitto 4: Asimmetria Funzionale 4:3 (Dx Rigido vs Sx Lasso) → Reset 1:1",
+    problem: "Applicare serie e tempi identici su entrambi gli arti perpetua lo squilibrio tra arto sinistro lasso/instabile e arto destro rigido/iper-tonico, compromettendo l'asse verticale nelle pirouettes.",
+    solution: "Regola 4:3 fino al Gate 3: iniziare sempre dal lato sinistro (4 serie con fermo isometrico di 2–3\" nel punto critico) e proseguire con il destro (3 serie con fase eccentrica lenta di 4\"). Al superamento del Gate 3 (29 Marzo 2027), reset simmetrico 1:1."
+  },
+  {
+    title: "Conflitto 5: Pliometria & Spinner Precoce vs Gate Criteria Clinici",
+    problem: "Introdurre Pogo Hops, balzi laterali o rotazioni su Spinner prima di aver consolidato la dorsiflessione di caviglia e la stabilità monopodalica provoca sovraccarico metatarsale e compensi torsionali su L3-L5.",
+    solution: "Accesso subordinato a 3 Gate oggettivi: M1 utilizza solo Snap-Down silenziosi senza salto; la pliometria estensiva si sblocca solo al Gate 2 (Knee-to-Wall >10 cm); lo Spinner Convesso in Nylon Edea si sblocca solo al Gate 3."
+  },
+  {
+    title: "Conflitto 6: Digiuni / Low-Carb vs Cortisolo, Epcidina e Asse HPA",
+    problem: "Restrizioni caloriche o glucidiche nei giorni di carico elevano cortisolo e interleuchina-6 (IL-6), stimolando l'epcidina epatica che blocca l'assorbimento del ferro e rallenta la sintesi di collagene tendineo.",
+    solution: "Disponibilità energetica ≥45 kcal/kg FFM/die, carboidrati complessi peri-allenamento e serali nei giorni di seduta, abolizione dei digiuni e integrazione mirata con 15–20 g collagene + Vitamina C 60' prima dell'HSR."
+  }
+];
+
+const WEEKLY_PLANS = {
+  R1: [
+    { day: "Lunedì", tag: "Seduta 1A · 60'", title: "Catena Posteriore & Decompressione", items: ["Accensione Pre-Carico (10')", "Dip Belt Squat su 2 Rialzi", "SL-RDL Controlaterale (4:3)", "Hip Thrust 1 Gamba (4:3)", "Floor Press + Half-Kneeling Pallof"] },
+    { day: "Martedì", tag: "Sala + Mobilità", title: "Tango / Danza + PAILs & CARs", items: ["Accensione Pre-Pista (8')", "Pratica Tecnica Sala (90–120')", "PAILs/RAILs Anca 90/90 & Psoas", "CARs Articolari Attivi (10')"] },
+    { day: "Mercoledì", tag: "Seduta 1B · 55'", title: "Anti-Valgo, Adduttori & Dorso", items: ["Accensione Pre-Carico (10')", "Falso Trap Bar da Rialzi", "Step-Down Controllato (4:3)", "Copenhagen Adductor (4:3)", "Rematore 1 Braccio + Face Pull"] },
+    { day: "Giovedì", tag: "Sala Tecnica", title: "Pratica di Sala / Pista", items: ["Accensione Pre-Pista (8')", "Focus camminata in raccolta senza specchio", "Lavoro tecnico di coppia / pista (90–120')"] },
+    { day: "Venerdì", tag: "Seduta 1C · 55'", title: "Unilaterale, Achille & Anti-Flessione", items: ["Accensione Pre-Carico (10')", "Bulgarian Split Squat (4:3)", "Single-Leg Calf Raise 4-2-1-1 (4:3)", "Hamstring Slide + Dead Bug + Suitcase"] },
+    { day: "Sabato", tag: "Sala + Audit 20'", title: "Pratica + Audit Video 3 Fotogrammi", items: ["Pratica Sala / Milonga (90')", "Audit Video a freddo: 5 pivot + 5 pirouette", "Check linea caviglia–anca–spalla"] },
+    { day: "Domenica", tag: "OFF Biologico", title: "Riposo Biologico Totale", items: ["Zero pesi, zero test, zero stretching spinto", "Camminata leggera opzionale", "Sonno 7,5–9 h & recupero HPA"] }
+  ],
+  R2: [
+    { day: "Lunedì", tag: "Seduta 2A · 55'", title: "Impulso, Freno & Perturbazioni", items: ["Accensione Pre-Carico (8')", "Snap-Down / Skater Jump (Gate 2)", "Single-Leg Calf Raise HSR", "Pallof con Perturbazioni Elastiche", "Rotational MedBall Catch (Gate 2)"] },
+    { day: "Martedì", tag: "Sala + Vestibolare", title: "Modulo Vestibolare & Sala", items: ["Accensione Pre-Pista (8')", "Spotting 180°–360° & VOR x1", "Spinner Convesso Nylon (solo Gate 3+)", "Pratica Tecnica Sala (90–120')"] },
+    { day: "Mercoledì", tag: "Seduta 2B · 50'", title: "Dissociazione Toracica & Core Lv.3", items: ["Accensione Pre-Carico (8')", "Thoracic Rotation al Muro", "Woodchopper Alto-Basso (Gate 1+)", "Core Lv.3 Passé + Chaos Band", "Copenhagen + Rematore + Face Pull"] },
+    { day: "Giovedì", tag: "Sala Tecnica", title: "Pratica di Sala / Pista", items: ["Accensione Pre-Pista (8')", "Trasferimento asse rotazionale su parquet", "Pratica tecnica / pista (90–120')"] },
+    { day: "Venerdì", tag: "Seduta 2C · 50'", title: "Richiamo Forza & Pliometria Reattiva", items: ["Accensione Pre-Carico (8')", "Pogo Hops & Broad Jump (Gate 2+)", "Richiamo SL-RDL & Bulgarian (2–3 serie)", "Monster Walk + CARs Caviglia"] },
+    { day: "Sabato", tag: "Sala + Audit 20'", title: "Stress-Test Brani & Audit Video", items: ["Simulazione 3 brani consecutivi", "Audit Video 3 Fotogrammi a freddo", "Check assenza sguardi a terra"] },
+    { day: "Domenica", tag: "OFF Biologico", title: "Riposo Biologico Totale", items: ["Zero pesi, zero test, zero spinner", "Idratazione discale & recupero HPA", "Pianificazione settimana successiva"] }
+  ]
+};
+
+const EXERCISES = [
+  {
+    id: "croc",
+    name: "Crocodile Breathing (Prono, 4–5 kg lombosacrale)",
+    module: "ACCENSIONE",
+    moduleLabel: "Accensione Pre-Carico",
+    day: "Pre-Carico / Pre-Pista",
+    dosage: "2'30\" respirazione lenta",
+    tempo: "Diaframmatica lenta",
+    gate: 0,
+    note: "Feedback a pavimento per modulare il tono vagale e disattivare l'apnea prima dei carichi.",
+    videos: [
+      { label: "Protocollo Prono", lang: "EN", url: "https://www.youtube.com/watch?v=2ibSb6jQ3Ec" },
+      { label: "Versione Lorenzo Serra", lang: "IT", url: "https://www.youtube.com/watch?v=fZ7qvonssK4" }
+    ]
+  },
+  {
+    id: "adim",
+    name: "Transizione ADIM (Hollowing) → Abdominal Bracing",
+    module: "ACCENSIONE",
+    moduleLabel: "Accensione Pre-Carico",
+    day: "Pre-Carico / Pre-Pista",
+    dosage: "30\" attivazione sequenziale",
+    tempo: "Controllo isometrico",
+    gate: 0,
+    note: "Sequenza dall'attivazione selettiva del trasverso dell'addome (ADIM) al bracing sotto carico.",
+    videos: [
+      { label: "Hollowing vs Bracing", lang: "EN", url: "https://www.youtube.com/watch?v=G-lDHa9AG_c" }
+    ]
+  },
+  {
+    id: "shortfoot",
+    name: "Short Foot Exercise (Arco Plantare Intrinseco)",
+    module: "ACCENSIONE",
+    moduleLabel: "Pre-Carico & Pre-Pista",
+    day: "Pre-Carico / Pre-Pista",
+    dosage: "2 × 30\" per piede (piedi nudi)",
+    tempo: "Contrazione intrinseca",
+    gate: 0,
+    note: "Cue esterno: spingi alluce e 5° metatarso nel parquet come una ventosa senza arricciare le dita.",
+    videos: [
+      { label: "Tutorial Italiano", lang: "IT", url: "https://www.youtube.com/watch?v=jHMUTonMapk" },
+      { label: "TrackActive Clinico", lang: "EN", url: "https://www.youtube.com/watch?v=DoEIW4Y8MEo" }
+    ]
+  },
+  {
+    id: "hiphike",
+    name: "Hip Hike su Gradino (Pelvic Drop / Gluteo Medio)",
+    module: "ACCENSIONE",
+    moduleLabel: "Pre-Carico & Pre-Pista",
+    day: "Pre-Carico / Pre-Pista",
+    dosage: "3 × 10 SX / 2 × 10 DX",
+    tempo: "Controllo lento",
+    gate: 0,
+    note: "Rinforzo mirato del gluteo medio per mantenere le creste iliache orizzontali senza inclinare il busto.",
+    videos: [
+      { label: "Pelvic Drop BSR", lang: "EN", url: "https://www.youtube.com/watch?v=yDvitFkHyAo" },
+      { label: "Gluteus Medius Hip Hike", lang: "EN", url: "https://www.youtube.com/watch?v=CeJrsbppEmQ" }
+    ]
+  },
+  {
+    id: "vor",
+    name: "Equilibrio Monopodalico + VOR x1 → Occhi Chiusi",
+    module: "ACCENSIONE",
+    moduleLabel: "Accensione Pre-Pista",
+    day: "Pre-Carico / Pre-Pista",
+    dosage: "3 × 30–40\" SX / 2 × 30–40\" DX",
+    tempo: "Stabilizzazione sguardo",
+    gate: 0,
+    note: "Progressione da appoggio stabile a stazione monopodalica con rotazione capo e fissazione (VOR x1).",
+    videos: [
+      { label: "VOR x1 Monopodalico", lang: "EN", url: "https://www.youtube.com/watch?v=v4L1__IPAJE" },
+      { label: "VOR Cancellation SL", lang: "EN", url: "https://www.youtube.com/watch?v=wFEZOj86_og" }
+    ]
+  },
+  {
+    id: "camminata",
+    name: "Camminata in Raccolta su Linea (Tango, senza specchio)",
+    module: "ACCENSIONE",
+    moduleLabel: "Accensione Pre-Pista",
+    day: "Pre-Carico / Pre-Pista",
+    dosage: "10 passi lenti",
+    tempo: "Focus esterno continuo",
+    gate: 0,
+    note: "Eseguita a piedi nudi senza specchio per consolidare la propriocezione dell'asse prima delle scarpe.",
+    videos: [
+      { label: "Camminata Tango (Rif.)", lang: "IT", url: "https://www.youtube.com/watch?v=P4m21HQOyh8" }
+    ]
+  },
+  {
+    id: "pails",
+    name: "PAILs/RAILs Anca 90/90 & Psoas / Flessori d'Anca",
+    module: "ACCENSIONE",
+    moduleLabel: "Mobilità Attiva (Martedì)",
+    day: "Martedì R1",
+    dosage: "10 min (focus lato DX & flessori)",
+    tempo: "2' posa attiva + 10\" spinta 70%",
+    gate: 0,
+    note: "Contrazioni isometriche progressive/regressive per mobilità capsulare attiva evitando l'iperestensione L3-L5.",
+    videos: [
+      { label: "Anca 90/90 PAILs/RAILs", lang: "EN", url: "https://www.youtube.com/watch?v=sBTeoOjtZOg" },
+      { label: "Psoas PAILs/RAILs", lang: "EN", url: "https://www.youtube.com/watch?v=GjmtIn1qSkU" }
+    ]
+  },
+  {
+    id: "cars",
+    name: "CARs Articolari (Full Body, Caviglia, Anca, Toracica, Spalla)",
+    module: "ACCENSIONE",
+    moduleLabel: "Mobilità Attiva",
+    day: "Martedì R1",
+    dosage: "5–8 min (Martedì R1 & Venerdì 2C)",
+    tempo: "Fine corsa attivo lento",
+    gate: 0,
+    note: "Rotazioni articolari controllate che sostituiscono lo stretching passivo mantenendo il ROM senza aumentare la lassità.",
+    videos: [
+      { label: "Full Body CARs", lang: "EN", url: "https://www.youtube.com/watch?v=OBKzz0hnirM" },
+      { label: "Caviglia", lang: "EN", url: "https://www.youtube.com/watch?v=BDNGAnp7u7s" },
+      { label: "Anca", lang: "EN", url: "https://www.youtube.com/watch?v=5kM-o61Z14I" },
+      { label: "Toracica IT", lang: "IT", url: "https://www.youtube.com/watch?v=BT5aZqYZDxY" },
+      { label: "Spalla", lang: "EN", url: "https://www.youtube.com/watch?v=898QrvpmRWc" }
+    ]
+  },
+  {
+    id: "catcow",
+    name: "Cat-Cow Segmentale in Scarico (Sostituto Jefferson Curl)",
+    module: "ACCENSIONE",
+    moduleLabel: "Riconciliazione L3-L5",
+    day: "Pre-Carico / Pre-Pista",
+    dosage: "5–8 cicli vertebrali lenti",
+    tempo: "Segmentazione controllata",
+    gate: 0,
+    note: "Articolazione vertebrale in quadrupedia priva di carico assiale sul disco L3-L5.",
+    videos: [
+      { label: "Segmental Cat-Cow", lang: "EN", url: "https://www.youtube.com/watch?v=mSzU47-uPb4" }
+    ]
+  },
+  {
+    id: "dipbelt",
+    name: "Squat Decompressione Dip Belt su 2 Rialzi",
+    module: "R1",
+    moduleLabel: "Routine 1 • Seduta 1A",
+    day: "Lunedì 1A",
+    dosage: "3–4 × 5–6 (HSR >70% da M2) • Rec. 2'30\"–3'",
+    tempo: "Bilat: 3-1-1-0 (o SX 2-3-1-0)",
+    gate: 0,
+    note: "Carico appeso al bacino tra due rialzi per azzerare la compressione L3-L5. Ginocchia mai bloccate in iperestensione.",
+    videos: [
+      { label: "Dip Belt Squat", lang: "EN", url: "https://www.youtube.com/watch?v=Ng2BoW5F7yE" },
+      { label: "Setup su 2 Rialzi", lang: "EN", url: "https://www.youtube.com/watch?v=0djBjZVG4Rk" }
+    ]
+  },
+  {
+    id: "slrdl",
+    name: "Single-Leg RDL (1 Manubrio Mano Opposta)",
+    module: "R1",
+    moduleLabel: "Routine 1 & Richiamo 2C",
+    day: "Lunedì 1A",
+    dosage: "4 × 6–8 SX / 3 × 6–8 DX • Rec. 90\"",
+    tempo: "DX: 4-0-1-0 | SX: 2-3-1-0",
+    gate: 0,
+    note: "Carico controlaterale per massimizzare il gluteo medio e ridurre lo stress lombare. Inizia sempre a SX.",
+    videos: [
+      { label: "Contralateral SL-RDL E3", lang: "EN", url: "https://www.youtube.com/watch?v=Ewv2JBKYBwU" },
+      { label: "Stacco Monopodalico", lang: "IT", url: "https://www.youtube.com/watch?v=DAEXwfd_lZU" }
+    ]
+  },
+  {
+    id: "hipthrust",
+    name: "Hip Thrust Monopodalico (Panca/Divano + Manubrio)",
+    module: "R1",
+    moduleLabel: "Routine 1 & Richiamo 2C",
+    day: "Lunedì 1A",
+    dosage: "4 × 8–10 SX / 3 × 8–10 DX • Rec. 75\"",
+    tempo: "DX: 2-2-1-0 | SX: 2-3-1-0",
+    gate: 0,
+    note: "Mento chiuso, costole giù, spinta dal tallone evitando qualsiasi iperestensione lombare in chiusura.",
+    videos: [
+      { label: "Hip Thrust 1 Gamba", lang: "IT", url: "https://www.youtube.com/watch?v=Y-H0KQDhrQs" },
+      { label: "Single Leg Hip Thrust", lang: "EN", url: "https://www.youtube.com/watch?v=qCObDXTe4KY" }
+    ]
+  },
+  {
+    id: "floorpress",
+    name: "Floor Press Manubri (Supino a Terra, Ginocchia Flesse)",
+    module: "R1",
+    moduleLabel: "Routine 1 • Seduta 1A",
+    day: "Lunedì 1A",
+    dosage: "3 × 8–10 • Rec. 90\"",
+    tempo: "3-1-1-0",
+    gate: 0,
+    note: "L'appoggio dorsale a terra con ginocchia flesse riduce lo stress su L3-L5; frena i gomiti prima del suolo.",
+    videos: [
+      { label: "Floor Press Casa", lang: "IT", url: "https://www.youtube.com/watch?v=-utCupwzqmI" },
+      { label: "Floor Press Form", lang: "EN", url: "https://www.youtube.com/watch?v=Bx4QPVH-J1g" }
+    ]
+  },
+  {
+    id: "pallof1a",
+    name: "Half-Kneeling Pallof Press (Elastico/Cavo Laterale)",
+    module: "R1",
+    moduleLabel: "Routine 1 • Seduta 1A",
+    day: "Lunedì 1A",
+    dosage: "3 × 6–8 / lato • Rec. 60\"",
+    tempo: "DX: 3-0-1-2 | SX: 1-0-1-5",
+    gate: 0,
+    note: "Blocco yoga tra ginocchio anteriore e muro per stabilizzare il bacino in anti-rotazione.",
+    videos: [
+      { label: "Half-Kneeling Pallof", lang: "EN", url: "https://www.youtube.com/watch?v=LpBNsIv2olo" },
+      { label: "Pallof FIPAV", lang: "IT", url: "https://www.youtube.com/watch?v=1n175kXKy1U" }
+    ]
+  },
+  {
+    id: "trapbar",
+    name: "Falso Trap Bar / Stacco Rumeno Manubri da Rialzi Alti",
+    module: "R1",
+    moduleLabel: "Routine 1 • Seduta 1B",
+    day: "Mercoledì 1B",
+    dosage: "4 × 5–6 (M2–M3 HSR) • Rec. 2'30\"",
+    tempo: "3-1-1-0 (+ mini-band ginocchia)",
+    gate: 0,
+    note: "Rialzi 10–15 cm sotto i manubri ai fianchi per allineare il baricentro e ridurre le forze di taglio lombari.",
+    videos: [
+      { label: "Falso Trap Bar DB", lang: "EN", url: "https://www.youtube.com/watch?v=wLeIP7M7Mpk" },
+      { label: "Trap Bar Palestra", lang: "EN", url: "https://www.youtube.com/watch?v=dfYIApfWS5o" },
+      { label: "Stacco Rumeno InVictus", lang: "IT", url: "https://www.youtube.com/watch?v=_ml0wRUcIRE" }
+    ]
+  },
+  {
+    id: "stepdown",
+    name: "Step-Down Controllato Monopodalico (Gradino 15–20 cm)",
+    module: "R1",
+    moduleLabel: "Routine 1 • Seduta 1B",
+    day: "Mercoledì 1B",
+    dosage: "4 × 6–8 SX / 3 × 6–8 DX • Rec. 75\"",
+    tempo: "DX: 4-0-1-0 | SX: 2-3-1-0",
+    gate: 0,
+    note: "Due dita sulle creste iliache; ginocchio allineato al 2° dito del piede e sfioro leggero del tallone.",
+    videos: [
+      { label: "Eccentric Step Down", lang: "EN", url: "https://www.youtube.com/watch?v=Or4C-UQ63Xc" },
+      { label: "Step Down (dal min 2:48)", lang: "IT", url: "https://www.youtube.com/watch?v=QMChjB4R6fk" }
+    ]
+  },
+  {
+    id: "copenhagen",
+    name: "Copenhagen Adductor Progression (Leva Corta → Lunga)",
+    module: "R1",
+    moduleLabel: "Routine 1B & Routine 2B",
+    day: "Mercoledì 1B",
+    dosage: "4 × 20–25\" SX / 3 × 20–25\" DX • Rec. 60\"",
+    tempo: "Isometria M1 → Eccentrica 3\" M2",
+    gate: 0,
+    note: "M1 leva corta (ginocchio su sedia); M2–M3 leva lunga (caviglia) per forza centripeta in raccolta/retiré.",
+    videos: [
+      { label: "FisioScience", lang: "IT", url: "https://www.youtube.com/watch?v=W_tTu0XHyWc" },
+      { label: "E3 Rehab Progressioni", lang: "EN", url: "https://www.youtube.com/watch?v=kD1t1hWzIDE" },
+      { label: "Leva Corta", lang: "EN", url: "https://www.youtube.com/watch?v=bU8aazv5voo" },
+      { label: "Leva Lunga", lang: "EN", url: "https://www.youtube.com/watch?v=aGuAemGeyvA" }
+    ]
+  },
+  {
+    id: "row",
+    name: "Rematore a 1 Braccio Supportato (Verso l'Anca)",
+    module: "R1",
+    moduleLabel: "Routine 1B & Routine 2B",
+    day: "Mercoledì 1B",
+    dosage: "3 × 8–10 / lato • Rec. 60\"",
+    tempo: "2-1-1-0",
+    gate: 0,
+    note: "Tira verso l'anca (non verso l'orecchio) per reclutare il gran dorsale e tensionare la fascia toracolombare.",
+    videos: [
+      { label: "Row to Hip SETFORSET", lang: "EN", url: "https://www.youtube.com/watch?v=UlSTvmsTfd4" },
+      { label: "Rematore Manubrio", lang: "IT", url: "https://www.youtube.com/watch?v=_WnNr32nWsI" }
+    ]
+  },
+  {
+    id: "facepull",
+    name: "Face Pull con Elastico (+ Active Hangs Opzionali)",
+    module: "R1",
+    moduleLabel: "Routine 1B & Routine 2B",
+    day: "Mercoledì 1B",
+    dosage: "3 × 15 (Hangs: 3 × 15–20\") • Rec. 45\"",
+    tempo: "2-2-1-0",
+    gate: 0,
+    note: "Depressione ed extrarotazione scapolare per sostenere la cornice dell'abbraccio. Hangs solo senza instabilità di spalla.",
+    videos: [
+      { label: "Face Pull Elastico", lang: "IT", url: "https://www.youtube.com/watch?v=SVB2REORcUQ" },
+      { label: "Banded Face Pulls", lang: "EN", url: "https://www.youtube.com/watch?v=QmZ9jnirzd0" },
+      { label: "Active Hang IT", lang: "IT", url: "https://www.youtube.com/watch?v=pttAyLjrWkU" },
+      { label: "Active Hang 60s", lang: "EN", url: "https://www.youtube.com/watch?v=TU0gd5eY4Jc" }
+    ]
+  },
+  {
+    id: "bulgarian",
+    name: "Bulgarian Split Squat Manubri (Busto Inclinato 15–20°)",
+    module: "R1",
+    moduleLabel: "Routine 1C & Richiamo 2C",
+    day: "Venerdì 1C",
+    dosage: "4 × 6–8 SX / 3 × 6–8 DX • Rec. 90\"",
+    tempo: "DX: 3-1-1-0 | SX: 3-2-1-0",
+    gate: 0,
+    note: "Inclinazione del tronco di 15–20° per orientare lo stimolo su grande gluteo e femorali proteggendo il ginocchio.",
+    videos: [
+      { label: "Focus Glutei GianxFit", lang: "IT", url: "https://www.youtube.com/watch?v=xD9KgArg8JE" },
+      { label: "Tutorial Filippo d'Albero", lang: "IT", url: "https://www.youtube.com/watch?v=QfUOjm2LmJk" }
+    ]
+  },
+  {
+    id: "calfraise",
+    name: "Standing Single-Leg Calf Raise su Gradino (+ Manubrio)",
+    module: "R1",
+    moduleLabel: "Routine 1C & Routine 2A",
+    day: "Venerdì 1C",
+    dosage: "4 × 8–10 SX / 3 × 8–10 DX • Rec. 60\"",
+    tempo: "4-2-1-1 (4\" discesa, 2\" pausa)",
+    gate: 0,
+    note: "Ginocchio esteso e spinta sulla base dell'alluce per incrementare la rigidità del tendine d'Achille.",
+    videos: [
+      { label: "Single-Leg Calf Raise", lang: "EN", url: "https://www.youtube.com/watch?v=ElcvJ0kjt6c" },
+      { label: "Con Manubrio su Rialzo", lang: "EN", url: "https://www.youtube.com/watch?v=RodSTSylf94" }
+    ]
+  },
+  {
+    id: "hamslide",
+    name: "Hamstring Slide (Calzini su Parquet)",
+    module: "R1",
+    moduleLabel: "Routine 1 • Seduta 1C",
+    day: "Venerdì 1C",
+    dosage: "3 × 6–8 (poi monopodalico) • Rec. 75\"",
+    tempo: "4-0-1-0",
+    gate: 0,
+    note: "Sovraccarico eccentrico dei femorali a bacino alto e neutro in scarico lombare.",
+    videos: [
+      { label: "Eccentric Slider Curl", lang: "EN", url: "https://www.youtube.com/watch?v=Ero4o7Znp88" },
+      { label: "Progressione 1 Gamba", lang: "EN", url: "https://www.youtube.com/watch?v=2SYSldc29hM" }
+    ]
+  },
+  {
+    id: "deadbug",
+    name: "Dead Bug Controllato (con Pressa Elastico o Muro)",
+    module: "R1",
+    moduleLabel: "Routine 1 • Seduta 1C",
+    day: "Venerdì 1C",
+    dosage: "3 × 8–10 / lato • Rec. 45\"",
+    tempo: "3-1-1-0",
+    gate: 0,
+    note: "Anti-estensione del core a bassissimo carico discale con feedback di spinta al muro o elastico.",
+    videos: [
+      { label: "Dead Bug Umberto Miletto", lang: "IT", url: "https://www.youtube.com/watch?v=gjOBXwBO9LM" },
+      { label: "Wall Press Dead Bug", lang: "EN", url: "https://www.youtube.com/watch?v=1WYgMMMTJCE" },
+      { label: "Banded Dead Bug", lang: "EN", url: "https://www.youtube.com/watch?v=6oiD9Yv0CMQ" }
+    ]
+  },
+  {
+    id: "suitcase",
+    name: "Suitcase Hold / Carry Asimmetrico (Manubrio in 1 Mano)",
+    module: "R1",
+    moduleLabel: "Routine 1 • Seduta 1C",
+    day: "Venerdì 1C",
+    dosage: "3 × 25–30\" (priorità mano DX) • Rec. 60\"",
+    tempo: "Cammino lento / busto verticale",
+    gate: 0,
+    note: "Peso tenuto in mano destra per reclutare quadrato dei lombi e obliquo sinistro contro la flessione laterale.",
+    videos: [
+      { label: "Suitcase Hold MBSC", lang: "EN", url: "https://www.youtube.com/watch?v=lHuqn4aZcVI" },
+      { label: "Suitcase Carry", lang: "EN", url: "https://www.youtube.com/watch?v=vYodk3ojibA" }
+    ]
+  },
+  {
+    id: "snapdown",
+    name: "Snap-Down Silenzioso (Decelerazione & Assorbimento)",
+    module: "R2",
+    moduleLabel: "Routine 2 • Seduta 2A (M1–M2)",
+    day: "Lunedì 2A",
+    dosage: "3–4 × 5 / lato • Rec. 75\"",
+    tempo: "Assorbimento rapido & stick",
+    gate: 0,
+    note: "Assorbimento eccentrico rapido senza salto per allenare la decelerazione prima di introdurre impatti.",
+    videos: [
+      { label: "Snap Down Mechanics", lang: "EN", url: "https://www.youtube.com/watch?v=x1nBhDLUUi0" }
+    ]
+  },
+  {
+    id: "skater",
+    name: "Skater Jump con Stick Landing 2–3\" (Sblocco Gate 2)",
+    module: "R2",
+    moduleLabel: "Routine 2 • Seduta 2A (M3+)",
+    day: "Lunedì 2A",
+    dosage: "3–4 × 5 / lato (priorità SX) • Rec. 75\"",
+    tempo: "Balzo corto + blocco 2–3\"",
+    gate: 2,
+    note: "Atterraggio muto con ginocchio allineato al 2° dito e bacino orizzontale nei cambi di direzione.",
+    videos: [
+      { label: "Lateral Skater Jump & Stick", lang: "EN", url: "https://www.youtube.com/watch?v=1IukLCtNqvM" }
+    ]
+  },
+  {
+    id: "pallofpert",
+    name: "Half-Kneeling Pallof Press con Perturbazioni Elastiche",
+    module: "R2",
+    moduleLabel: "Routine 2 • Seduta 2A",
+    day: "Lunedì 2A",
+    dosage: "3 × 8 / lato (tenuta 4–5\") • Rec. 60\"",
+    tempo: "Isometria reattiva",
+    gate: 0,
+    note: "Micro-oscillazioni imprevedibili dell'elastico per riallenare i riflessi rapidi di stabilizzazione del tronco.",
+    videos: [
+      { label: "Pallof Perturbations", lang: "EN", url: "https://www.youtube.com/watch?v=YcJ90k8n8eM" },
+      { label: "Prehab Perturbation Core", lang: "EN", url: "https://www.youtube.com/watch?v=esaTPSKPxp4" }
+    ]
+  },
+  {
+    id: "medball",
+    name: "Rotational MedBall Catch al Muro (3–4 kg, Sblocco Gate 2)",
+    module: "R2",
+    moduleLabel: "Routine 2 • Seduta 2A (M3+)",
+    day: "Lunedì 2A",
+    dosage: "4 × 4 / lato • Rec. 2'",
+    tempo: "Freno balistico istantaneo",
+    gate: 2,
+    note: "Torace congelato all'impatto, zero taglio torsionale su ginocchio SX o colonna L3-L5.",
+    videos: [
+      { label: "Anti-Rotation MedBall Catch", lang: "EN", url: "https://www.youtube.com/watch?v=z6aDpVPobfw" },
+      { label: "Wall Rotational Catch", lang: "EN", url: "https://www.youtube.com/watch?v=o9BC7lgN1bo" }
+    ]
+  },
+  {
+    id: "spotting",
+    name: "Spotting 180°–360° (Tango / Balletto)",
+    module: "R2",
+    moduleLabel: "Routine 2 • Modulo Vestibolare",
+    day: "Martedì 2",
+    dosage: "3–5 serie × 3–5 rotazioni / lato",
+    tempo: "Fissazione focale orizzonte",
+    gate: 0,
+    note: "Fissazione focale all'orizzonte e riallineamento rapido del capo per la soppressione volontaria del VOR.",
+    videos: [
+      { label: "Spotting Guide Runqiao Du", lang: "EN", url: "https://www.youtube.com/watch?v=Vvdw8KorT4s" },
+      { label: "Pirouette & Spotting", lang: "IT", url: "https://www.youtube.com/watch?v=wrZxjlmv9OY" }
+    ]
+  },
+  {
+    id: "spinner",
+    name: "Spinner Convesso in Nylon Edea (Sblocco Gate 3)",
+    module: "R2",
+    moduleLabel: "Routine 2 • Modulo Vestibolare (M5+)",
+    day: "Martedì 2",
+    dosage: "3–5 serie × 3–5 rotazioni / lato",
+    tempo: "Grouping compatto (pencil)",
+    gate: 3,
+    note: "Esclusivamente piastra convessa in nylon (mai cuscinetti metallici) per arresto di sicurezza fuori sweet spot.",
+    videos: [
+      { label: "Edea Spinner Italiano", lang: "IT", url: "https://www.youtube.com/watch?v=X7Q2awT7ddc" },
+      { label: "Off-Ice Spinner Coach Mary", lang: "EN", url: "https://www.youtube.com/watch?v=_04F32rTbyI" }
+    ]
+  },
+  {
+    id: "thoracic",
+    name: "Thoracic Rotation in Half-Kneeling (Blocco al Muro)",
+    module: "R2",
+    moduleLabel: "Routine 2 • Seduta 2B",
+    day: "Mercoledì 2B",
+    dosage: "3 × 8–10 / lato • Rec. 45\"",
+    tempo: "Rotazione controllata T1–T12",
+    gate: 0,
+    note: "Blocco yoga tra ginocchio e muro per immobilizzare bacino e L3-L5, isolando la dissociazione toracica.",
+    videos: [
+      { label: "Half-Kneeling Thoracic EPI", lang: "EN", url: "https://www.youtube.com/watch?v=AlYEcT5eLq8" }
+    ]
+  },
+  {
+    id: "woodchop",
+    name: "Woodchopper Alto-Basso in Half-Kneeling (Sblocco Gate 1)",
+    module: "R2",
+    moduleLabel: "Routine 2 • Seduta 2B (M2+)",
+    day: "Mercoledì 2B",
+    dosage: "3 × 8–10 / lato • Rec. 60\"",
+    tempo: "1-1-3-0 (ritorno frenato 3\")",
+    gate: 1,
+    note: "Bacino immobile come cemento, ruota esclusivamente la gabbia toracica controllando il ritorno elastico.",
+    videos: [
+      { label: "Half-Kneeling Woodchop", lang: "EN", url: "https://www.youtube.com/watch?v=dm_kUTuX-yU" }
+    ]
+  },
+  {
+    id: "corelv3",
+    name: "Core Funzionale Livello 3 (Passé / Monopodalico + Chaos Band)",
+    module: "R2",
+    moduleLabel: "Routine 2 • Seduta 2B",
+    day: "Mercoledì 2B",
+    dosage: "3 × 25–30\" SX / 2 × 25–30\" DX • Rec. 45\"",
+    tempo: "Tenuta asse verticale immobile",
+    gate: 0,
+    note: "Stazione monopodalica in raccolta/passé senza specchio abbinata a trazione elastica imprevedibile.",
+    videos: [
+      { label: "Single-Leg Chaos Pallof", lang: "EN", url: "https://www.youtube.com/watch?v=k3AaAEWBdBI" },
+      { label: "Passé Turn Balance Drills", lang: "EN", url: "https://www.youtube.com/watch?v=ZtJYv3oPjfQ" }
+    ]
+  },
+  {
+    id: "pogo",
+    name: "Pogo Hops Estensivi Bassi (Parquet Elastico, Sblocco Gate 2)",
+    module: "R2",
+    moduleLabel: "Routine 2 • Seduta 2C (M3+)",
+    day: "Venerdì 2C",
+    dosage: "3–4 × 8–10 • Rec. 2'",
+    tempo: "Contatto rapido <200 ms",
+    gate: 2,
+    note: "Rimbalzi elastici a bassa ampiezza dalle caviglie; esclusi Drop Jump da box. Stop immediato al minimo affaticamento.",
+    videos: [
+      { label: "Double-Leg Pogo Hops", lang: "EN", url: "https://www.youtube.com/watch?v=Odp7J26_47s" },
+      { label: "Reactive Pogo Hops XIP", lang: "EN", url: "https://www.youtube.com/watch?v=3cW9dETEPjA" }
+    ]
+  },
+  {
+    id: "broadjump",
+    name: "Broad Jump Corto con Atterraggio Silenziato (Sblocco Gate 2)",
+    module: "R2",
+    moduleLabel: "Routine 2 • Seduta 2C (M3+)",
+    day: "Venerdì 2C",
+    dosage: "3 × 3 • Rec. 2'30\"",
+    tempo: "Atterraggio muto + stick 3\"",
+    gate: 2,
+    note: "Assorbimento in cerniera d'anca pulita (60° ginocchio, schiena neutra) e blocco immobile per 3 secondi.",
+    videos: [
+      { label: "Broad Jump & Landing", lang: "EN", url: "https://www.youtube.com/watch?v=c6Etg7bpFfI" }
+    ]
+  },
+  {
+    id: "monster",
+    name: "Monster Walk (Mini-Band)",
+    module: "R2",
+    moduleLabel: "Routine 2 • Seduta 2C",
+    day: "Venerdì 2C",
+    dosage: "2 × 15 passi / lato",
+    tempo: "Tensione elastica costante",
+    gate: 0,
+    note: "Attivazione e decompressione attiva del gluteo medio mantenendo allineati anca, ginocchio e 2° dito.",
+    videos: [
+      { label: "Monster Walks Gluteo Medio", lang: "EN", url: "https://www.youtube.com/watch?v=O_GEUdxQETA" }
+    ]
+  },
+  {
+    id: "var_casa_squat",
+    name: "Split Squat Manubri & Heels Elevated Goblet Squat (Casa)",
+    module: "GATE_CASA",
+    moduleLabel: "Variante Casa Dip Belt Squat",
+    day: "Variante / Test",
+    dosage: "3–4 × 6–8 (Lunedì 1A senza Dip Belt)",
+    tempo: "3-1-1-0",
+    gate: 0,
+    note: "Alternative domestiche per mantenere il busto verticale e limitare la flessione spinale L3-L5.",
+    videos: [
+      { label: "Dumbbell Split Squat", lang: "EN", url: "https://www.youtube.com/watch?v=YXZbptZtKCE" },
+      { label: "Split Squat Lorenzo Serra", lang: "IT", url: "https://www.youtube.com/watch?v=jOAKB9QdLAw" },
+      { label: "Heels Elevated Goblet", lang: "EN", url: "https://www.youtube.com/watch?v=GPzRf3sfpbU" }
+    ]
+  },
+  {
+    id: "var_soleus",
+    name: "Seated Soleus Isometrico (Variante Caviglia Stanca)",
+    module: "GATE_CASA",
+    moduleLabel: "Variante Scarico Venerdì 1C",
+    day: "Variante / Test",
+    dosage: "3 × 40\" isometria",
+    tempo: "Carico ~0,5× BW tendine Achille",
+    gate: 0,
+    note: "Sostituisce Hamstring Slide nei giorni di affaticamento di caviglia o uso intenso di tacchi.",
+    videos: [
+      { label: "Soleus Isometrics Dancers", lang: "EN", url: "https://www.youtube.com/watch?v=VC4A-zmBSEI" }
+    ]
+  },
+  {
+    id: "var_pallof_exp",
+    name: "Pallof Reattivo Esplosivo con Elastico (Variante Casa MedBall)",
+    module: "GATE_CASA",
+    moduleLabel: "Variante Casa Lunedì 2A",
+    day: "Variante / Test",
+    dosage: "4 × 5 / lato",
+    tempo: "Frenata rapida anti-rotazione",
+    gate: 2,
+    note: "Replica la decelerazione anti-rotazionale della MedBall usando una banda elastica ancorata alla porta.",
+    videos: [
+      { label: "Explosive Pallof Press", lang: "EN/FR", url: "https://www.youtube.com/watch?v=6m1P1qlsd-g" }
+    ]
+  },
+  {
+    id: "test_ktw",
+    name: "Test Knee-to-Wall & Mobilizzazione Caviglia con Banda",
+    module: "GATE_CASA",
+    moduleLabel: "Test Clinico Gate 2 & Calibrazione",
+    day: "Variante / Test",
+    dosage: "Target ≥35–40° (>10 cm) | Mob. 2'/die",
+    tempo: "Verifica bilaterale",
+    gate: 0,
+    note: "Verifica oggettiva della dorsiflessione prima di sbloccare la pliometria. Se <10 cm, esegui 2'/die con banda elastica.",
+    videos: [
+      { label: "Test Knee-to-Wall", lang: "EN", url: "https://www.youtube.com/watch?v=kbzYML05Vac" },
+      { label: "Mobilizzazione Banda", lang: "EN", url: "https://www.youtube.com/watch?v=xGji6K6tqT0" }
+    ]
+  }
+];
+
+const HRV_STATES = {
+  green: {
+    label: "Semaforo Verde — Prontezza Ottimale",
+    text: "Esegui la seduta programmata al 100% del volume e dell'intensità target (RPE 7,5–8,5 su HSR; massima qualità elastica e controllo sull'asse in R2). Rispetta comunque la finestra di 2 ore dal risveglio prima di applicare carichi."
+  },
+  yellow: {
+    label: "Semaforo Giallo — Cautela / Adattamento −20%",
+    text: "Riduci di 1 serie gli esercizi multi-articolari principali (Dip Belt Squat, Falso Trap Bar, Bulgarian Split Squat) e mantieni 3 rip di margine (RPE 7). Completa per intero l'Accensione Pre-Carico, Short Foot e il lavoro di mobilità attiva."
+  },
+  red: {
+    label: "Semaforo Rosso — Scarico Protettivo L3-L5 & HPA",
+    text: "Sospendi i carichi assiali, i balzi e gli esercizi balistici. Sostituisci la seduta con 15' di camminata leggera in piano, Crocodile Breathing, Cat-Cow segmentale in scarico, Dead Bug controllato e 7,5–9 ore di sonno con adeguato apporto glucidico serale."
+  }
+};
+
+const SCENARIOS = {
+  standard: {
+    title: "Condizione Standard — Esecuzione Piena del Mesociclo",
+    badge: "Protocollo Ordinario",
+    badgeClass: "bg-sagelight text-deepsage border-deepsage/30",
+    items: [
+      "Rispetta l'Accensione a piedi nudi (8–10') prima di ogni seduta di forza e prima di indossare scarpe da ballo o pattini.",
+      "Inizia sempre ogni esercizio unilaterale dall'arto sinistro (4 serie, fermo 2–3\") e prosegui con il destro (3 serie, eccentrica 4\").",
+      "Monitora al risveglio HRV (RMSSD media mobile 7 giorni) e rigidità lombare; mantieni la domenica come giorno OFF biologico totale."
+    ]
+  },
+  sciatalgia: {
+    title: "Allarme Clinico: Dolore Irradiato / Sintomatologia Sciatalgica",
+    badge: "Protocollo di Protezione L3-L5",
+    badgeClass: "bg-terracottalight text-terracotta border-terracotta/30",
+    items: [
+      "Sospendi immediatamente Falso Trap Bar / Stacco Rumeno, Bulgarian Split Squat, esercizi balistici e qualsiasi torsione sotto carico.",
+      "Riparti esclusivamente sotto guida fisioterapica con camminata frazionata breve in piano, Hip Thrust controllato, Half-Kneeling Pallof Press e Dead Bug.",
+      "Utilizza TENS modulata (REHA 7, 2–150 Hz) solo a intensità sensoriale confortevole per modulare il dolore, mai per forzare i carichi."
+    ]
+  },
+  tacchi: {
+    title: "Adattamento Specifico: Uso Prolungato di Tacchi ≥ 5 cm",
+    badge: "Protezione Avampiede & Tendine d'Achille",
+    badgeClass: "bg-ochrelight text-ochre border-ochre/30",
+    items: [
+      "Dai priorità quotidiana a Standing Single-Leg Calf Raise eccentrici su gradino (discesa 4\" + pausa 2\") e Short Foot Exercise.",
+      "Inserisci Seated Soleus Isometrico (3 × 40\") nei giorni di maggiore affaticamento del tricipite surale o dell'arco plantare.",
+      "Riduci il volume dei Pogo Hops al minimo fastidio metatarsale o articolare."
+    ]
+  },
+  caviglia: {
+    title: "Calibrazione #5: Test Knee-to-Wall < 10 cm (< 35° Dorsiflessione)",
+    badge: "Sblocco Dorsiflessione Anteriore",
+    badgeClass: "bg-sagelight text-deepsage border-deepsage/30",
+    items: [
+      "Rimanda lo sblocco di Pogo Hops, Skater Jump e Broad Jump finché la dorsiflessione non supera i 10 cm bilaterali.",
+      "Esegui 2 minuti al giorno di mobilizzazione della caviglia in carico con banda elastica prima di Step-Down e lavoro monopodalico.",
+      "Integra CARs della caviglia lenti (3–5 giri per senso) al termine delle sedute."
+    ]
+  },
+  sala: {
+    title: "Gestione Sovraccarico: Pratica di Sala / Pista > 8–10 ore/settimana",
+    badge: "Prevenzione Overreaching HPA",
+    badgeClass: "bg-ochrelight text-ochre border-ochre/30",
+    items: [
+      "Riduci il condizionamento atletico da 3 a 2 sedute compatte da 40 minuti (1 × Routine 1 essenziale + 1 × Routine 2 neuro-rotazionale).",
+      "Mantieni intatte le Accensioni Pre-Pista (8') e il riposo assoluto della domenica con 7,5–9 ore di sonno.",
+      "Evita qualsiasi deficit calorico o taglio dei carboidrati nei giorni di doppia attività."
+    ]
+  }
+};
+
+let state = {
+  conflictIdx: 0,
+  weekRoutine: "R1",
+  module: "ALL",
+  day: "ALL",
+  search: "",
+  onlyM1: false,
+  gates: { 1: false, 2: false, 3: false },
+  hrv: "green",
+  scenario: "standard"
+};
+
+function renderConflict() {
+  const c = CONFLICTS[state.conflictIdx];
+  const el = document.getElementById("conflictDetail");
+  el.innerHTML = `
+    <h3 class="font-display font-bold text-base text-charcoal mb-3">${c.title}</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
+      <div class="bg-white p-3.5 rounded-lg border border-terracotta/20">
+        <strong class="text-terracotta uppercase tracking-wider block mb-1">Criticità Biomeccanica / Fisiologica</strong>
+        <p class="text-charcoal">${c.problem}</p>
+      </div>
+      <div class="bg-white p-3.5 rounded-lg border border-deepsage/20">
+        <strong class="text-deepsage uppercase tracking-wider block mb-1">Soluzione Integrata nel Protocollo</strong>
+        <p class="text-charcoal">${c.solution}</p>
+      </div>
+    </div>
+  `;
+}
+
+function renderWeeklySchedule() {
+  const days = WEEKLY_PLANS[state.weekRoutine];
+  const grid = document.getElementById("weeklyScheduleGrid");
+  grid.innerHTML = days.map(d => {
+    const isOff = d.day === "Domenica";
+    return `
+      <div class="rounded-xl border ${isOff ? "border-terracotta/30 bg-terracottalight/40" : "border-warmborder bg-alabaster"} p-3.5 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-1 mb-1.5">
+            <span class="font-display font-bold text-sm text-charcoal">${d.day}</span>
+            <span class="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-white border border-warmborder text-mutedslate">${d.tag}</span>
+          </div>
+          <h4 class="font-bold text-xs text-deepsage mb-2 leading-snug">${d.title}</h4>
+          <ul class="space-y-1 text-[11px] text-charcoal list-disc pl-3.5">
+            ${d.items.map(i => `<li>${i}</li>`).join("")}
+          </ul>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderExercises() {
+  const grid = document.getElementById("exerciseGrid");
+  const countEl = document.getElementById("exerciseCount");
+  const q = state.search.trim().toLowerCase();
+
+  const filtered = EXERCISES.filter(ex => {
+    if (state.module !== "ALL" && ex.module !== state.module) return false;
+    if (state.day !== "ALL" && ex.day !== state.day) return false;
+    if (state.onlyM1 && ex.gate > 0) return false;
+    if (q) {
+      const hay = `${ex.name} ${ex.moduleLabel} ${ex.day} ${ex.note} ${ex.tempo}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  countEl.textContent = filtered.length;
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `
+      <div class="col-span-full bg-alabaster border border-warmborder rounded-xl p-8 text-center">
+        <p class="text-sm font-bold text-charcoal">Nessun esercizio corrisponde ai filtri selezionati.</p>
+        <p class="text-xs text-mutedslate mt-1">Prova ad azzerare la ricerca testuale o seleziona "Tutti" nei filtri di modulo e giorno.</p>
+      </div>
+    `;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(ex => {
+    const isUnlocked = ex.gate === 0 || state.gates[ex.gate];
+    const gateBadge = ex.gate === 0
+      ? `<span class="px-2 py-0.5 rounded text-[11px] font-mono font-semibold bg-white border border-warmborder text-mutedslate">Attivo da M1</span>`
+      : isUnlocked
+        ? `<span class="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-sagelight text-deepsage border border-deepsage/30">✓ Sbloccato (Gate ${ex.gate})</span>`
+        : `<span class="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-ochrelight text-ochre border border-ochre/30">🔒 Richiede Gate ${ex.gate}</span>`;
+
+    const modColor = ex.module === "R1"
+      ? "text-deepsage bg-sagelight"
+      : ex.module === "R2"
+        ? "text-terracotta bg-terracottalight"
+        : ex.module === "ACCENSIONE"
+          ? "text-charcoal bg-white border border-warmborder"
+          : "text-ochre bg-ochrelight";
+
+    const videoButtons = ex.videos.map(v => `
+      <a href="${v.url}" target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-terracottalight text-terracotta border border-terracotta/25 hover:bg-terracotta hover:text-white transition">
+        <span>▶</span>
+        <span>${v.label}</span>
+        <span class="text-[10px] opacity-80 font-mono font-bold">${v.lang}</span>
+      </a>
+    `).join("");
+
+    return `
+      <article class="flex flex-col justify-between bg-alabaster border border-warmborder rounded-xl p-4 hover:border-charcoal/30 transition">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2">
+            <span class="px-2 py-0.5 rounded text-[11px] font-bold ${modColor}">${ex.moduleLabel}</span>
+            ${gateBadge}
+          </div>
+          <h4 class="font-display text-sm sm:text-base font-bold text-charcoal leading-snug">${ex.name}</h4>
+          <div class="mt-2 space-y-1 text-xs text-mutedslate">
+            <div><strong class="text-charcoal">Dosaggio:</strong> ${ex.dosage}</div>
+            <div><strong class="text-charcoal">Tempo / Focus:</strong> ${ex.tempo}</div>
+          </div>
+          <p class="mt-2.5 text-xs text-charcoal leading-relaxed bg-white p-2.5 rounded-lg border border-warmborder">
+            ${ex.note}
+          </p>
+        </div>
+        <div class="mt-3 pt-3 border-t border-warmborder">
+          <span class="block text-[10px] font-mono font-bold uppercase tracking-wider text-mutedslate mb-1.5">Tutorial YouTube Verificati</span>
+          <div class="flex flex-wrap gap-1.5">
+            ${videoButtons}
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function updateGateStatus() {
+  const count = Object.values(state.gates).filter(Boolean).length;
+  const badge = document.getElementById("gateStatusBadge");
+  const feedback = document.getElementById("gateFeedbackBox");
+
+  badge.textContent = `${count} / 3 Gate Sbloccati`;
+  if (count === 0) {
+    badge.className = "px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-white border border-warmborder text-charcoal";
+    feedback.innerHTML = `Stato attuale: <strong>Fase M1 (Base Strutturale)</strong>. Concentrati su Accensione Pre-Carico, Routine 1 con rapporto 4:3 e Snap-Down silenziosi senza salti.`;
+  } else if (state.gates[1] && !state.gates[2]) {
+    badge.className = "px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-sagelight text-deepsage border border-deepsage/30";
+    feedback.innerHTML = `<strong>Gate 1 Attivo:</strong> Puoi introdurre la progressione M2 (67% R1 / 33% R2) e il Woodchopper in Half-Kneeling. Mantieni bloccati Pogo Hops e MedBall Catch fino al Gate 2.`;
+  } else if (state.gates[2] && !state.gates[3]) {
+    badge.className = "px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-terracottalight text-terracotta border border-terracotta/30";
+    feedback.innerHTML = `<strong>Gate 2 Attivo:</strong> Sbloccati Pogo Hops estensivi bassi, Skater Jump, Broad Jump silenziato e Rotational MedBall Catch. Rimane bloccato lo Spinner Convesso fino al Gate 3.`;
+  } else if (state.gates[3]) {
+    badge.className = "px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-ochrelight text-ochre border border-ochre/30";
+    feedback.innerHTML = `<strong>Tutti i Gate Sbloccati (Fase M5–M8):</strong> Accesso completo a simmetria 1:1, Spinner Convesso in Nylon Edea, pirouette avanzate (entro 2027) e prime trottole (inverno 2027/28).`;
+  }
+  renderExercises();
+}
+
+function renderHrv() {
+  const h = HRV_STATES[state.hrv];
+  document.getElementById("hrvOutput").innerHTML = `
+    <strong class="block text-charcoal mb-1">${h.label}</strong>
+    <p class="text-mutedslate">${h.text}</p>
+  `;
+}
+
+function renderScenario() {
+  const sc = SCENARIOS[state.scenario];
+  const box = document.getElementById("scenarioOutput");
+  box.innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+      <h4 class="font-display font-bold text-charcoal text-sm sm:text-base">${sc.title}</h4>
+      <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border ${sc.badgeClass}">${sc.badge}</span>
+    </div>
+    <ul class="space-y-1.5 text-xs sm:text-sm text-charcoal list-disc pl-5">
+      ${sc.items.map(i => `<li>${i}</li>`).join("")}
+    </ul>
+  `;
+}
+
+function updateNutritionCalc() {
+  const w = Math.max(40, Math.min(130, Number(document.getElementById("calcWeight").value) || 65));
+  const bf = Math.max(5, Math.min(45, Number(document.getElementById("calcBodyFat").value) || 18));
+  const ffm = w * (1 - bf / 100);
+  const minKcal = Math.round(ffm * 45);
+  const protMin = Math.round(w * 1.6);
+  const protMax = Math.round(w * 2.0);
+  const mealProt = Math.round((w * 0.42));
+
+  document.getElementById("nutritionCalcOutput").innerHTML = `
+    <div class="bg-white p-3 rounded-lg border border-warmborder">
+      <span class="text-[11px] font-mono text-mutedslate uppercase block">Massa Magra (FFM) &amp; Soglia HPA</span>
+      <strong class="font-display text-lg text-deepsage">${ffm.toFixed(1)} kg · ≥ ${minKcal} kcal/die</strong>
+      <span class="text-[11px] text-mutedslate block mt-0.5">Disponibilità energetica ≥45 kcal/kg FFM/die</span>
+    </div>
+    <div class="bg-white p-3 rounded-lg border border-warmborder">
+      <span class="text-[11px] font-mono text-mutedslate uppercase block">Quota Proteica Giornaliera</span>
+      <strong class="font-display text-lg text-terracotta">${protMin} – ${protMax} g/die</strong>
+      <span class="text-[11px] text-mutedslate block mt-0.5">~${mealProt} g per pasto (distribuiti in 4 pasti)</span>
+    </div>
+  `;
+}
+
+function initCharts() {
+  const ctxVol = document.getElementById("volumeChart").getContext("2d");
+  new Chart(ctxVol, {
+    type: "bar",
+    data: {
+      labels: [
+        ["Somma Grezza", "(Insostenibile)"],
+        ["Routine 1", "(Strutturale HSR)"],
+        ["Routine 2", "(Rotazionale)"],
+        ["Picco Sala", "(Tetto ~11 h)"]
+      ],
+      datasets: [
+        {
+          label: "Atletica & Condizionamento (h/sett.)",
+          data: [8.0, 4.3, 3.7, 3.0],
+          backgroundColor: "#9E473B",
+          borderRadius: 5
+        },
+        {
+          label: "Pratica Tecnica Sala / Pista (h/sett.)",
+          data: [9.5, 5.5, 5.5, 8.0],
+          backgroundColor: "#2D5A52",
+          borderRadius: 5
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        x: { stacked: true, grid: { display: false }, ticks: { font: { size: 10 } } },
+        y: {
+          stacked: true,
+          beginAtZero: true,
+          max: 20,
+          title: { display: true, text: "Ore Settimanali", font: { size: 11 } }
+        }
+      },
+      plugins: {
+        legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } },
+        tooltip: {
+          callbacks: {
+            label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y} h`
+          }
+        }
+      }
+    }
+  });
+
+  const ctxEmg = document.getElementById("emgChart").getContext("2d");
+  new Chart(ctxEmg, {
+    type: "bar",
+    data: {
+      labels: ["Erettori Spinali (L3-L5)", "Gluteo Medio (Stabilità Bacino)"],
+      datasets: [
+        {
+          label: "Back Squat Tradizionale (Rif. 100%)",
+          data: [100, 100],
+          backgroundColor: "#57606A",
+          borderRadius: 5
+        },
+        {
+          label: "Dip Belt Squat (-52% L3-L5 / -55,2% Gluteo Medio)",
+          data: [48, 44.8],
+          backgroundColor: "#9E473B",
+          borderRadius: 5
+        },
+        {
+          label: "Belt Squat + SL-RDL & Hip Thrust",
+          data: [54, 118],
+          backgroundColor: "#2D5A52",
+          borderRadius: 5
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+        y: {
+          beginAtZero: true,
+          max: 135,
+          ticks: { callback: v => v + "%", font: { size: 11 } }
+        }
+      },
+      plugins: {
+        legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 10 } } },
+        tooltip: {
+          callbacks: {
+            label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y}%`
+          }
+        }
+      }
+    }
+  });
+
+  const ctxDisc = document.getElementById("disciplineChart").getContext("2d");
+  new Chart(ctxDisc, {
+    type: "radar",
+    data: {
+      labels: [
+        "Costo Energetico Trasporto",
+        "Dissociazione Toracica",
+        "Stiffness Tendine Achille",
+        "Soppressione VOR / Spotting",
+        "Stabilità Monopodalica"
+      ],
+      datasets: [
+        {
+          label: "Tango Leader (+50% Trasporto)",
+          data: [95, 92, 72, 78, 90],
+          borderColor: "#9E473B",
+          backgroundColor: "rgba(158, 71, 59, 0.16)",
+          pointBackgroundColor: "#9E473B"
+        },
+        {
+          label: "Danza Classica (Pirouettes)",
+          data: [75, 80, 96, 94, 95],
+          borderColor: "#2D5A52",
+          backgroundColor: "rgba(45, 90, 82, 0.16)",
+          pointBackgroundColor: "#2D5A52"
+        },
+        {
+          label: "Rotazioni / Trottole (Inv. 27/28)",
+          data: [70, 85, 94, 98, 92],
+          borderColor: "#B4691E",
+          backgroundColor: "rgba(180, 105, 30, 0.14)",
+          pointBackgroundColor: "#B4691E"
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        r: {
+          beginAtZero: true,
+          max: 100,
+          ticks: { display: false },
+          pointLabels: { font: { size: 10 } }
+        }
+      },
+      plugins: {
+        legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 10 } } }
+      }
+    }
+  });
+
+  const ctxPer = document.getElementById("periodizationChart").getContext("2d");
+  new Chart(ctxPer, {
+    type: "bar",
+    data: {
+      labels: [
+        "M1 (Dic-Gen)",
+        "M2 (Gen-Feb)",
+        "M3 (Feb-Mar)",
+        "M4 (Gara Mar)",
+        "M5 (Apr-Mag)",
+        "M6 (Mag-Giu)",
+        "M7 (Aut 27)",
+        "M8 (Inv 27/28)"
+      ],
+      datasets: [
+        {
+          type: "line",
+          label: "Indice Intensità Relativa (%)",
+          data: [68, 82, 90, 62, 85, 92, 84, 94],
+          borderColor: "#B4691E",
+          backgroundColor: "#B4691E",
+          borderWidth: 2.5,
+          tension: 0.3,
+          yAxisID: "y"
+        },
+        {
+          type: "bar",
+          label: "Routine 1 — Forza HSR (%)",
+          data: [100, 67, 33, 30, 33, 33, 40, 30],
+          backgroundColor: "#2D5A52",
+          borderRadius: 4,
+          stack: "mix"
+        },
+        {
+          type: "bar",
+          label: "Routine 2 — Rotazioni & Potenza (%)",
+          data: [0, 33, 67, 70, 67, 67, 60, 70],
+          backgroundColor: "#9E473B",
+          borderRadius: 4,
+          stack: "mix"
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        x: { stacked: true, grid: { display: false }, ticks: { font: { size: 10 } } },
+        y: {
+          stacked: true,
+          beginAtZero: true,
+          max: 110,
+          ticks: { callback: v => v + "%", font: { size: 10 } }
+        }
+      },
+      plugins: {
+        legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 10 } } }
+      }
+    }
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  initCharts();
+  renderConflict();
+  renderWeeklySchedule();
+  renderExercises();
+  renderHrv();
+  renderScenario();
+  updateNutritionCalc();
+
+  document.getElementById("mobile-menu-btn").addEventListener("click", () => {
+    document.getElementById("mobile-menu").classList.toggle("hidden");
+  });
+
+  document.querySelectorAll(".mobile-nav-link").forEach(link => {
+    link.addEventListener("click", () => {
+      document.getElementById("mobile-menu").classList.add("hidden");
+    });
+  });
+
+  document.querySelectorAll(".conflict-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".conflict-btn").forEach(b => {
+        b.classList.remove("tab-btn-active");
+        b.classList.add("bg-alabaster", "text-charcoal");
+      });
+      btn.classList.remove("bg-alabaster", "text-charcoal");
+      btn.classList.add("tab-btn-active");
+      state.conflictIdx = Number(btn.dataset.conflict);
+      renderConflict();
+    });
+  });
+
+  const btnR1 = document.getElementById("btnWeekR1");
+  const btnR2 = document.getElementById("btnWeekR2");
+  btnR1.addEventListener("click", () => {
+    state.weekRoutine = "R1";
+    btnR1.classList.add("sage-btn-active");
+    btnR1.classList.remove("bg-alabaster", "text-charcoal");
+    btnR2.classList.remove("sage-btn-active");
+    btnR2.classList.add("bg-alabaster", "text-charcoal");
+    renderWeeklySchedule();
+  });
+  btnR2.addEventListener("click", () => {
+    state.weekRoutine = "R2";
+    btnR2.classList.add("sage-btn-active");
+    btnR2.classList.remove("bg-alabaster", "text-charcoal");
+    btnR1.classList.remove("sage-btn-active");
+    btnR1.classList.add("bg-alabaster", "text-charcoal");
+    renderWeeklySchedule();
+  });
+
+  document.querySelectorAll(".mod-filter").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".mod-filter").forEach(b => {
+        b.classList.remove("tab-btn-active");
+        b.classList.add("bg-alabaster", "text-charcoal");
+      });
+      btn.classList.remove("bg-alabaster", "text-charcoal");
+      btn.classList.add("tab-btn-active");
+      state.module = btn.dataset.mod;
+      renderExercises();
+    });
+  });
+
+  document.getElementById("daySelect").addEventListener("change", e => {
+    state.day = e.target.value;
+    renderExercises();
+  });
+
+  document.getElementById("searchInput").addEventListener("input", e => {
+    state.search = e.target.value;
+    renderExercises();
+  });
+
+  document.getElementById("onlyUnlockedToggle").addEventListener("change", e => {
+    state.onlyM1 = e.target.checked;
+    renderExercises();
+  });
+
+  document.querySelectorAll(".gate-cb").forEach(cb => {
+    cb.addEventListener("change", e => {
+      const g = Number(e.target.dataset.gate);
+      state.gates[g] = e.target.checked;
+      updateGateStatus();
+    });
+  });
+
+  document.querySelectorAll(".hrv-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".hrv-btn").forEach(b => {
+        b.classList.remove("sage-btn-active");
+        b.classList.add("bg-white", "text-charcoal");
+      });
+      btn.classList.remove("bg-white", "text-charcoal");
+      btn.classList.add("sage-btn-active");
+      state.hrv = btn.dataset.hrv;
+      renderHrv();
+    });
+  });
+
+  document.querySelectorAll(".scen-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".scen-btn").forEach(b => {
+        b.classList.remove("tab-btn-active");
+        b.classList.add("bg-white", "text-charcoal");
+      });
+      btn.classList.remove("bg-white", "text-charcoal");
+      btn.classList.add("tab-btn-active");
+      state.scenario = btn.dataset.scenario;
+      renderScenario();
+    });
+  });
+
+  document.getElementById("calcWeight").addEventListener("input", updateNutritionCalc);
+  document.getElementById("calcBodyFat").addEventListener("input", updateNutritionCalc);
+});
+</script>
+</body>
+</html>
